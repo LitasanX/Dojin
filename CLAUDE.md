@@ -27,8 +27,7 @@
 - **Unity CLI 1.1.0** と **Pipeline 1.0.1** で Editor に接続済み。
   - `unity status --json` で接続を確かめる（port 7800）。
   - `unity recompile` でコンパイルエラーを確かめる。`unity command` で Editor に命令を送る。
-- プロジェクトは **OneDrive の中**：`C:\Users\litas\OneDrive\ドキュメント\Unity\Dojin`
-  - OneDrive の同期でファイルがロックされることがある。書き込みが失敗したら同期を疑う。
+- プロジェクトは `C:\UnityDev\Dojin`（2026-12-03 に OneDrive の中から移した。同期フォルダには置かない）。
 - Windows 11。シェルは PowerShell（Git Bash も可）。
 
 ## コードとシーン
@@ -45,7 +44,7 @@
 - `unity command script recompile` → `script recompile_status` が completed になるまで待つ。
 - プレイ：`unity command editor.playmode start`。操作は `unity command editor invoke_menu --path "Dojin/Test/..."`（Press Overlay、Choose Draw など、Force Event、Phone=見る、Skip、Press Result、Speed x10、Log State）。
 - 撮影：`unity command capture game_view --output-path Screenshots/xxx.png`（`Screenshots/` は git に入れない）。状態は `unity command console get` の `[T]` の行。
-- **`script eval` / `script run` はこのプロジェクトでは使えない**（「String conversion error: Illegal byte sequence」で失敗。パスの日本語が原因らしい）。代わりにメニューを足して `invoke_menu` で呼ぶ。
+- **`script eval` / `script run` はこのプロジェクトでは使えない**（「String conversion error: Illegal byte sequence」で失敗。OneDrive の中にあったときのパスの日本語が原因らしい。移したあとは未確認）。代わりにメニューを足して `invoke_menu` で呼ぶ。
 - メニューのパスは英字にする。
 
 ## 共同編集（2026-12-03〜）
@@ -56,9 +55,8 @@
 
 ## git
 - `git init` 済み、Unity 用 `.gitignore` あり。コミットは turn の区切りで（タグ `turn-N`）。
-- **Dojin フォルダだけのリポジトリ**（リモートなし）。ほかのプロジェクト（HackSlashGuild など、`ドキュメント/Roblox/` の下）とは別。git の操作は必ず Dojin のフォルダで行い、ほかのリポジトリの履歴・設定と混ぜない。
+- **Dojin フォルダだけのリポジトリ**（リモートは GitHub `LitasanX/Dojin`、ブランチは `master`）。ほかのプロジェクト（HackSlashGuild など、`ドキュメント/Roblox/` の下）とは別。git の操作は必ず Dojin のフォルダで行い、ほかのリポジトリの履歴・設定と混ぜない。
 - `core.autocrlf=false`（Unity の LF をそのまま入れる）。
-- `.git` も OneDrive で同期される。同期中に git を操作すると壊れることがあるので、気になったら Litasan に相談する。
 
 ## 今の状態
-- turn:1（コアループの試作）を実装中。②-1 は外部素材 261202 で組み直し済み（2026-12-02）。画面をプレハブに分けた（2026-12-03、外部制作者との共同編集の準備）。GitHub `LitasanX/Dojin` を remote に登録、Git LFS 設定済み、`外部素材/` は git に入れない。2026-12-03 に turn:1 の途中までをコミットして push した。外部制作者向けの手順書 `書類/共同編集の手順.md` を作った。次はフォルダの引っ越しと外部制作者さんの招待。
+- turn:1（コアループの試作）を実装中。②-1 は外部素材 261202 で組み直し済み（2026-12-02）。画面をプレハブに分けた（2026-12-03、外部制作者との共同編集の準備）。GitHub `LitasanX/Dojin` を remote に登録、Git LFS 設定済み、`外部素材/` は git に入れない。2026-12-03 に turn:1 の途中までをコミットして push した。外部制作者向けの手順書 `書類/共同編集の手順.md` を作った。フォルダは C:\UnityDev\Dojin に移した。次は外部制作者さんの招待。
