@@ -1,0 +1,18 @@
+# 大きい素材は Git LFS に入れる。lockable：編集する前にロックして、同時に直さないようにする
+*.psb filter=lfs diff=lfs merge=lfs -text lockable
+*.psd filter=lfs diff=lfs merge=lfs -text lockable
+*.png filter=lfs diff=lfs merge=lfs -text lockable
+*.jpg filter=lfs diff=lfs merge=lfs -text lockable
+*.otf filter=lfs diff=lfs merge=lfs -text lockable
+*.ttf filter=lfs diff=lfs merge=lfs -text lockable
+*.wav filter=lfs diff=lfs merge=lfs -text lockable
+*.ogg filter=lfs diff=lfs merge=lfs -text lockable
+*.mp3 filter=lfs diff=lfs merge=lfs -text lockable
+*.fbx filter=lfs diff=lfs merge=lfs -text lockable
+
+# 2人で同時に直すとぶつかりやすい Unity のファイルもロックできるようにする（中身はテキストのまま）
+*.unity lockable
+*.prefab lockable
+
+# TMP のフォントアセット（中にアトラス画像を持つので大きい）
+*SDF.asset filter=lfs diff=lfs merge=lfs -text lockable

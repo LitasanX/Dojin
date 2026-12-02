@@ -1,0 +1,138 @@
+using System.Collections;
+using UnityEngine;
+
+namespace Dojin
+{
+    /// <summary>
+    /// turn:1 のゲームの流れ：
+    /// ステージ開始 →［行動選択 → 行動結果 → 入稿判定 → 日を進める］× 期日 → リザルト／期限切れ → 次のステージ
+    /// </summary>
+    public class GameFlow : MonoBehaviour
+    {
+        public static GameFlow Instance { get; private set; }
+
+        public GameBalance balance;
+        public Hud hud;
+        public CharacterAnimator character;
+        public ActionMenu menu;
+        public DrawScene drawScene;
+        public SimpleResult simpleResult;
+        public Overlay overlay;
+        [Tooltip("②-1 以外の画面（仮素材）のまとまり")]
+        public GameObject tempScreen;
+        [Tooltip("0 なら毎回ちがう乱数")]
+        public int seed;
+
+        public GameState State { get; private set; }
+        public string Phase { get; private set; } = "";
+
+        System.Random rng;
+        ActionType? chosen;
+
+        void Awake()
+        {
+            Instance = this;
+            Time.timeScale = 1f; // テストの倍速が残らないように
+            rng = seed != 0 ? new System.Random(seed) : new System.Random();
+            menu.Chosen += a => chosen = a;
+            menu.Hide();
+            drawScene.gameObject.SetActive(false);
+            simpleResult.gameObject.SetActive(false);
+            overlay.gameObject.SetActive(false);
+            tempScreen.SetActive(true);
+        }
+
+        IEnumerator Start()
+        {
+            int stage = 0;
+            while (stage < balance.stages.Count)
+            {
+                bool cleared = false;
+                yield return PlayStage(stage, r => cleared = r);
+                if (cleared) stage++;
+            }
+            Phase = "AllClear";
+            yield return overlay.ShowAndWait("全ステージクリア！", "おつかれさまでした！\n（全ステージクリアADV・スタッフクレジットは turn:3 以降）", "最初から");
+            UnityEngine.SceneManagement.SceneManager.LoadScene(gameObject.scene.name);
+        }
+
+        IEnumerator PlayStage(int index, System.Action<bool> result)
+        {
+            State = new GameState(balance, index);
+            var st = State.stage;
+            hud.Bind(State, true);
+            character.SetMode(CharacterAnimator.Mode.Idle);
+
+            Phase = "StageStart";
+            yield return overlay.ShowAndWait(st.name,
+                $"締切まで {st.days}日\n入稿料 {st.fee:N0}円\n\n原稿を100%にして、入稿料を用意しよう！", "はじめる");
+
+            while (true)
+            {
+                // ① 行動選択
+                Phase = "Select";
+                chosen = null;
+                menu.Show(State);
+                while (chosen == null || !IsAllowed(chosen.Value))
+                {
+                    if (chosen != null) chosen = null; // 選べない行動は受け付けない
+                    yield return null;
+                }
+                menu.Hide();
+
+                // ② 行動結果（幕間イベントは turn:2 以降）
+                Phase = "Result";
+                var a = chosen.Value;
+                if (a == ActionType.Draw)
+                {
+                    // ②-1 だけは外部素材の専用画面に切り替える
+                    tempScreen.SetActive(false);
+                    drawScene.hud.Bind(State, true);
+                    yield return drawScene.Run(State, balance, rng, null);
+                    tempScreen.SetActive(true);
+                    hud.Bind(State, true);
+                }
+                else
+                    yield return simpleResult.Run(a, State, balance, rng, null);
+
+                // 入稿判定
+                if (State.CanSubmit)
+                {
+                    State.AddMoney(-st.fee);
+                    Phase = "StageClear";
+                    character.SetMode(CharacterAnimator.Mode.Happy);
+                    int usedDays = st.days - State.daysLeft + 1;
+                    yield return overlay.ShowAndWait("入稿完了！",
+                        $"{st.name} クリア\n\nかかった日数 {usedDays}日 / {st.days}日\n残りのお金 {State.money:N0}円\n（入稿演出・ステージ間ADVは turn:2 以降）",
+                        index + 1 < balance.stages.Count ? "次のステージへ" : "つぎへ");
+                    result(true);
+                    yield break;
+                }
+
+                State.daysLeft--;
+                if (State.daysLeft <= 0)
+                {
+                    Phase = "Over";
+                    character.SetMode(CharacterAnimator.Mode.Tired);
+                    string why = !State.ProgressDone ? $"原稿が間に合わなかった…（進捗 {State.ProgressPercent}%）" : "入稿料が足りなかった…";
+                    yield return overlay.ShowAndWait("締切を過ぎてしまった",
+                        $"{why}\n\n（極道入稿は turn:2 で入れます）", "もう一度");
+                    result(false);
+                    yield break;
+                }
+            }
+        }
+
+        bool IsAllowed(ActionType a)
+        {
+            if (State.sick) return a == ActionType.SickRest;
+            if (a == ActionType.SickRest) return false;
+            if (a == ActionType.Draw && State.ProgressDone) return false;
+            return true;
+        }
+
+        // ---- テスト用（CLI の script eval から呼ぶ） ----
+        public void TestChoose(ActionType a) => chosen = a;
+        public void TestPressOverlay() => overlay.Press();
+    }
+}

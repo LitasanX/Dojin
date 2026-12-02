@@ -1,0 +1,2576 @@
+fileFormatVersion: 2
+guid: 534c3959cb65cf4458ea9d61d7bf40a9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4626654160164267102
+    second: 100gauge_dot_0
+  - first:
+      213: 3467220009184418311
+    second: 100gauge_dot_1
+  - first:
+      213: -5876363533292084611
+    second: 100gauge_dot_2
+  - first:
+      213: 4307854563947704038
+    second: 100gauge_dot_3
+  - first:
+      213: 3195729690578820632
+    second: 100gauge_dot_4
+  - first:
+      213: 8110458683761768901
+    second: 100gauge_dot_5
+  - first:
+      213: -8269485529860739035
+    second: 100gauge_dot_6
+  - first:
+      213: -1632224215683732497
+    second: 100gauge_dot_7
+  - first:
+      213: -1543235825976025054
+    second: 100gauge_dot_8
+  - first:
+      213: -421753290104908513
+    second: 100gauge_dot_9
+  - first:
+      213: -9141605097696262196
+    second: 100gauge_dot_10
+  - first:
+      213: -4341664851415904845
+    second: 100gauge_dot_11
+  - first:
+      213: 1086971008580759379
+    second: 100gauge_dot_12
+  - first:
+      213: 3796747962097004240
+    second: 100gauge_dot_13
+  - first:
+      213: 4218128699213493861
+    second: 100gauge_dot_14
+  - first:
+      213: 1608113541618107226
+    second: 100gauge_dot_15
+  - first:
+      213: 6983847975415575555
+    second: 100gauge_dot_16
+  - first:
+      213: 3687027314580478418
+    second: 100gauge_dot_17
+  - first:
+      213: -1106495394242485284
+    second: 100gauge_dot_18
+  - first:
+      213: 799888414609454138
+    second: 100gauge_dot_19
+  - first:
+      213: -3975226972576383392
+    second: 100gauge_dot_20
+  - first:
+      213: -5041641256259221370
+    second: 100gauge_dot_21
+  - first:
+      213: 3287393448097505822
+    second: 100gauge_dot_22
+  - first:
+      213: -5446805226377649604
+    second: 100gauge_dot_23
+  - first:
+      213: -7882593646776493001
+    second: 100gauge_dot_24
+  - first:
+      213: -1937291779670680097
+    second: 100gauge_dot_25
+  - first:
+      213: 1900012117160603506
+    second: 100gauge_dot_26
+  - first:
+      213: 2439815090513717153
+    second: 100gauge_dot_27
+  - first:
+      213: 4892363385622346463
+    second: 100gauge_dot_28
+  - first:
+      213: -7792680167099093845
+    second: 100gauge_dot_29
+  - first:
+      213: -5412092192553450655
+    second: 100gauge_dot_30
+  - first:
+      213: -7148577397494904484
+    second: 100gauge_dot_31
+  - first:
+      213: 5001449174455192942
+    second: 100gauge_dot_32
+  - first:
+      213: -5921041317455732083
+    second: 100gauge_dot_33
+  - first:
+      213: -172205559971675243
+    second: 100gauge_dot_34
+  - first:
+      213: -8911209131229814921
+    second: 100gauge_dot_35
+  - first:
+      213: -9052132446931866907
+    second: 100gauge_dot_36
+  - first:
+      213: 7531972052365241560
+    second: 100gauge_dot_37
+  - first:
+      213: 6164304739124227471
+    second: 100gauge_dot_38
+  - first:
+      213: -8017449883051007520
+    second: 100gauge_dot_39
+  - first:
+      213: -7179561350504858359
+    second: 100gauge_dot_40
+  - first:
+      213: -3247335344392756463
+    second: 100gauge_dot_41
+  - first:
+      213: -5924210940259457047
+    second: 100gauge_dot_42
+  - first:
+      213: 6639924342145955346
+    second: 100gauge_dot_43
+  - first:
+      213: 7347234594320797570
+    second: 100gauge_dot_44
+  - first:
+      213: 2941322057306089944
+    second: 100gauge_dot_45
+  - first:
+      213: 657724322949198660
+    second: 100gauge_dot_46
+  - first:
+      213: -686512349828163979
+    second: 100gauge_dot_47
+  - first:
+      213: -7197619689529254177
+    second: 100gauge_dot_48
+  - first:
+      213: -2713426344303741415
+    second: 100gauge_dot_49
+  - first:
+      213: 4776598099786333844
+    second: 100gauge_dot_50
+  - first:
+      213: 3700257449964306923
+    second: 100gauge_dot_51
+  - first:
+      213: -5182106545016809781
+    second: 100gauge_dot_52
+  - first:
+      213: -223474356965102579
+    second: 100gauge_dot_53
+  - first:
+      213: -370710889366559181
+    second: 100gauge_dot_54
+  - first:
+      213: 5372062209387105342
+    second: 100gauge_dot_55
+  - first:
+      213: -5028865893637948348
+    second: 100gauge_dot_56
+  - first:
+      213: 631033214663756037
+    second: 100gauge_dot_57
+  - first:
+      213: 574112577563222273
+    second: 100gauge_dot_58
+  - first:
+      213: 6973800045070996387
+    second: 100gauge_dot_59
+  - first:
+      213: 7460905093069114652
+    second: 100gauge_dot_60
+  - first:
+      213: -1055066071987102702
+    second: 100gauge_dot_61
+  - first:
+      213: 4809974523735851020
+    second: 100gauge_dot_62
+  - first:
+      213: -7399615717356427798
+    second: 100gauge_dot_63
+  - first:
+      213: -8282167781488111753
+    second: 100gauge_dot_64
+  - first:
+      213: 4675926182873893409
+    second: 100gauge_dot_65
+  - first:
+      213: -8258100648724992173
+    second: 100gauge_dot_66
+  - first:
+      213: -1337480110481049749
+    second: 100gauge_dot_67
+  - first:
+      213: 3310034156085293698
+    second: 100gauge_dot_68
+  - first:
+      213: 4866681100165326088
+    second: 100gauge_dot_69
+  - first:
+      213: -890937936738235776
+    second: 100gauge_dot_70
+  - first:
+      213: 6753604162919035216
+    second: 100gauge_dot_71
+  - first:
+      213: 3517392926666837124
+    second: 100gauge_dot_72
+  - first:
+      213: 780769195298710075
+    second: 100gauge_dot_73
+  - first:
+      213: 4192172764741413659
+    second: 100gauge_dot_74
+  - first:
+      213: -5979754500276453179
+    second: 100gauge_dot_75
+  - first:
+      213: 1693563848085875659
+    second: 100gauge_dot_76
+  - first:
+      213: -5879713960833236177
+    second: 100gauge_dot_77
+  - first:
+      213: -5919018951801134884
+    second: 100gauge_dot_78
+  - first:
+      213: -6840625435735189246
+    second: 100gauge_dot_79
+  - first:
+      213: 8191036408024144893
+    second: 100gauge_dot_80
+  - first:
+      213: 3566240893412003764
+    second: 100gauge_dot_81
+  - first:
+      213: 6615150401107052189
+    second: 100gauge_dot_82
+  - first:
+      213: -7133512871484706663
+    second: 100gauge_dot_83
+  - first:
+      213: -3395574053407719194
+    second: 100gauge_dot_84
+  - first:
+      213: -4864020070759559119
+    second: 100gauge_dot_85
+  - first:
+      213: -6939282707038857448
+    second: 100gauge_dot_86
+  - first:
+      213: -1636614319897501435
+    second: 100gauge_dot_87
+  - first:
+      213: -8213993348074245206
+    second: 100gauge_dot_88
+  - first:
+      213: -7118446709896943352
+    second: 100gauge_dot_89
+  - first:
+      213: -1949163576363672759
+    second: 100gauge_dot_90
+  - first:
+      213: -3043276475063400338
+    second: 100gauge_dot_91
+  - first:
+      213: 6574592291771231269
+    second: 100gauge_dot_92
+  - first:
+      213: 3474985306556877155
+    second: 100gauge_dot_93
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 100gauge_dot_0
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 54
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e54ac23127d253040800000000000000
+      internalID: 4626654160164267102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_1
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 54
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a509d6a3a0e1030800000000000000
+      internalID: 3467220009184418311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_2
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 54
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d72e0133086f27ea0800000000000000
+      internalID: -5876363533292084611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_3
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 54
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eee524e6e298cb30800000000000000
+      internalID: 4307854563947704038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_4
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 54
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81e9e1dc833895c20800000000000000
+      internalID: 3195729690578820632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_5
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 54
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c93a1ba3332e8070800000000000000
+      internalID: 8110458683761768901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_6
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 54
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 520fa6569b2ec3d80800000000000000
+      internalID: -8269485529860739035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_7
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 54
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feb616649bc2959e0800000000000000
+      internalID: -1632224215683732497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_8
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 54
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 220ea045133559ae0800000000000000
+      internalID: -1543235825976025054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_9
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 54
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f15d1700e91a52af0800000000000000
+      internalID: -421753290104908513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_10
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 54
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc70ae2199e722180800000000000000
+      internalID: -9141605097696262196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_11
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 54
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bd4e8d12de4fb3c0800000000000000
+      internalID: -4341664851415904845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_12
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 54
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35faa9f8f52b51f00800000000000000
+      internalID: 1086971008580759379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_13
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 54
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0deea7ec722c0b430800000000000000
+      internalID: 3796747962097004240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_14
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 54
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 566308d04bdc98a30800000000000000
+      internalID: 4218128699213493861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_15
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 45
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5384a6feba215610800000000000000
+      internalID: 1608113541618107226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_16
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 45
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 304f9fb4bbc9be060800000000000000
+      internalID: 6983847975415575555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_17
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 45
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d95bb2dec3fa2330800000000000000
+      internalID: 3687027314580478418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_18
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 45
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd322982d40f4a0f0800000000000000
+      internalID: -1106495394242485284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_19
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 45
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a343fbc6646c91b00800000000000000
+      internalID: 799888414609454138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_20
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 45
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06e780e412825d8c0800000000000000
+      internalID: -3975226972576383392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_21
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 45
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68807bb3dfd780ab0800000000000000
+      internalID: -5041641256259221370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_22
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 45
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e126cc67cea2f9d20800000000000000
+      internalID: 3287393448097505822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_23
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 45
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c32e409418f0964b0800000000000000
+      internalID: -5446805226377649604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_24
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 45
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73cd22f87d66b9290800000000000000
+      internalID: -7882593646776493001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_25
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 45
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fddd17ef36b5d15e0800000000000000
+      internalID: -1937291779670680097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_26
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 45
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27fab4034f23e5a10800000000000000
+      internalID: 1900012117160603506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_27
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 45
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a725bbe5e6fbd120800000000000000
+      internalID: 2439815090513717153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_28
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 45
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdab520149a25e340800000000000000
+      internalID: 4892363385622346463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_29
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 45
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baca3d7eca6dad390800000000000000
+      internalID: -7792680167099093845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_30
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 35
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 163cf2b43d264e4b0800000000000000
+      internalID: -5412092192553450655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_31
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 35
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c590ee45bb62bcc90800000000000000
+      internalID: -7148577397494904484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_32
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 35
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6d829d7687b86540800000000000000
+      internalID: 5001449174455192942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_33
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 35
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d82e3a4fa4c34dda0800000000000000
+      internalID: -5921041317455732083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_34
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 35
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5938a81a4f33c9df0800000000000000
+      internalID: -172205559971675243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_35
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 35
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77f54dd3286055480800000000000000
+      internalID: -8911209131229814921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_36
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 35
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eaa6d0ff7d506280800000000000000
+      internalID: -9052132446931866907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_37
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 35
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dc666feca0f68860800000000000000
+      internalID: 7531972052365241560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_38
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 35
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8da1c610820c8550800000000000000
+      internalID: 6164304739124227471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_39
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 35
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e16f344fcb4cb090800000000000000
+      internalID: -8017449883051007520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_40
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 35
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90db80c9df21d5c90800000000000000
+      internalID: -7179561350504858359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_41
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 35
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11326ea95b52fe2d0800000000000000
+      internalID: -3247335344392756463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_42
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 35
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e72a53a989f8cda0800000000000000
+      internalID: -5924210940259457047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_43
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 35
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21634156200c52c50800000000000000
+      internalID: 6639924342145955346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_44
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 35
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28fc3fbafee96f560800000000000000
+      internalID: 7347234594320797570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_45
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 35
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d920cbc3dca1d820800000000000000
+      internalID: 2941322057306089944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_46
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 16
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 443758579c4b02900800000000000000
+      internalID: 657724322949198660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_47
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 25
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 576d296b7a40976f0800000000000000
+      internalID: -686512349828163979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_48
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 16
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fde5049e60bec1c90800000000000000
+      internalID: -7197619689529254177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_49
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 25
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 916b69fbd19f75ad0800000000000000
+      internalID: -2713426344303741415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_50
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 16
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49ef19c0aa2e94240800000000000000
+      internalID: 4776598099786333844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_51
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 25
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be18d92cb84f95330800000000000000
+      internalID: 3700257449964306923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_52
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 16
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc6db04ad857518b0800000000000000
+      internalID: -5182106545016809781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_53
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 25
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0cafa0a14f06ecf0800000000000000
+      internalID: -223474356965102579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_54
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 16
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 336efe40968fadaf0800000000000000
+      internalID: -370710889366559181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_55
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 25
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3c81d5fd166d8a40800000000000000
+      internalID: 5372062209387105342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_56
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 16
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44cf1a22d11e53ab0800000000000000
+      internalID: -5028865893637948348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_57
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 25
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50981898d51e1c800800000000000000
+      internalID: 631033214663756037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_58
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 16
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1016db6f858a7f700800000000000000
+      internalID: 574112577563222273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_59
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 25
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a35f05313ae7c060800000000000000
+      internalID: 6973800045070996387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_60
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 16
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1d894f07a57a8760800000000000000
+      internalID: 7460905093069114652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_61
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 25
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21c54ac5ff6ab51f0800000000000000
+      internalID: -1055066071987102702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_62
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 16
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0044f1585670c240800000000000000
+      internalID: 4809974523735851020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_63
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 25
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae5a29cb5b84f4990800000000000000
+      internalID: -7399615717356427798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_64
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 16
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77f47369844df0d80800000000000000
+      internalID: -8282167781488111753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_65
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 25
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12a8526d61a34e040800000000000000
+      internalID: 4675926182873893409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_66
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 16
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35fe2599635556d80800000000000000
+      internalID: -8258100648724992173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_67
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 25
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6770a00de0507de0800000000000000
+      internalID: -1337480110481049749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_68
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 16
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 282bfd3178a9fed20800000000000000
+      internalID: 3310034156085293698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_69
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 25
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80526720dace98340800000000000000
+      internalID: 4866681100165326088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_70
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 16
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a4ccbbaa0c2a3f0800000000000000
+      internalID: -890937936738235776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_71
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 25
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 051736c343f99bd50800000000000000
+      internalID: 6753604162919035216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_72
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 16
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48cc2791b3a40d030800000000000000
+      internalID: 3517392926666837124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_73
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 25
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b32e8594279d5da00800000000000000
+      internalID: 780769195298710075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_74
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 16
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1baa7f1be69d2a30800000000000000
+      internalID: 4192172764741413659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_75
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 25
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c08afec6f4a30da0800000000000000
+      internalID: -5979754500276453179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_76
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 16
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcb2a91d85fb08710800000000000000
+      internalID: 1693563848085875659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_77
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 16
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2341affd4f076ea0800000000000000
+      internalID: -5879713960833236177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_78
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 6
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd0a617af9b6bdda0800000000000000
+      internalID: -5919018951801134884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_79
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 0
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 209908dc8673111a0800000000000000
+      internalID: -6840625435735189246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_80
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 6
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfb129217386ca170800000000000000
+      internalID: 8191036408024144893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_81
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 0
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bf4b43a235dd7130800000000000000
+      internalID: 3566240893412003764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_82
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 6
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d96c4c1cd3cbdcb50800000000000000
+      internalID: 6615150401107052189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_83
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 0
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9903a7e96dba00d90800000000000000
+      internalID: -7133512871484706663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_84
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 0
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e08912936f70e0d0800000000000000
+      internalID: -3395574053407719194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_85
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 6
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 130910e24878f7cb0800000000000000
+      internalID: -4864020070759559119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_86
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 0
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81710f2d427b2bf90800000000000000
+      internalID: -6939282707038857448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_87
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 6
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 501213c72f39949e0800000000000000
+      internalID: -1636614319897501435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_88
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 0
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa3fc9cc198020e80800000000000000
+      internalID: -8213993348074245206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_89
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 0
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8096b08be62363d90800000000000000
+      internalID: -7118446709896943352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_90
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 6
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94b96bded0e23f4e0800000000000000
+      internalID: -1949163576363672759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_91
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 0
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e680b8e7b2c14c5d0800000000000000
+      internalID: -3043276475063400338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_92
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 6
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52cab0e0bd4ad3b50800000000000000
+      internalID: 6574592291771231269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 100gauge_dot_93
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 0
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 369460d99b0a93030800000000000000
+      internalID: 3474985306556877155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      100gauge_dot_0: 4626654160164267102
+      100gauge_dot_1: 3467220009184418311
+      100gauge_dot_10: -9141605097696262196
+      100gauge_dot_11: -4341664851415904845
+      100gauge_dot_12: 1086971008580759379
+      100gauge_dot_13: 3796747962097004240
+      100gauge_dot_14: 4218128699213493861
+      100gauge_dot_15: 1608113541618107226
+      100gauge_dot_16: 6983847975415575555
+      100gauge_dot_17: 3687027314580478418
+      100gauge_dot_18: -1106495394242485284
+      100gauge_dot_19: 799888414609454138
+      100gauge_dot_2: -5876363533292084611
+      100gauge_dot_20: -3975226972576383392
+      100gauge_dot_21: -5041641256259221370
+      100gauge_dot_22: 3287393448097505822
+      100gauge_dot_23: -5446805226377649604
+      100gauge_dot_24: -7882593646776493001
+      100gauge_dot_25: -1937291779670680097
+      100gauge_dot_26: 1900012117160603506
+      100gauge_dot_27: 2439815090513717153
+      100gauge_dot_28: 4892363385622346463
+      100gauge_dot_29: -7792680167099093845
+      100gauge_dot_3: 4307854563947704038
+      100gauge_dot_30: -5412092192553450655
+      100gauge_dot_31: -7148577397494904484
+      100gauge_dot_32: 5001449174455192942
+      100gauge_dot_33: -5921041317455732083
+      100gauge_dot_34: -172205559971675243
+      100gauge_dot_35: -8911209131229814921
+      100gauge_dot_36: -9052132446931866907
+      100gauge_dot_37: 7531972052365241560
+      100gauge_dot_38: 6164304739124227471
+      100gauge_dot_39: -8017449883051007520
+      100gauge_dot_4: 3195729690578820632
+      100gauge_dot_40: -7179561350504858359
+      100gauge_dot_41: -3247335344392756463
+      100gauge_dot_42: -5924210940259457047
+      100gauge_dot_43: 6639924342145955346
+      100gauge_dot_44: 7347234594320797570
+      100gauge_dot_45: 2941322057306089944
+      100gauge_dot_46: 657724322949198660
+      100gauge_dot_47: -686512349828163979
+      100gauge_dot_48: -7197619689529254177
+      100gauge_dot_49: -2713426344303741415
+      100gauge_dot_5: 8110458683761768901
+      100gauge_dot_50: 4776598099786333844
+      100gauge_dot_51: 3700257449964306923
+      100gauge_dot_52: -5182106545016809781
+      100gauge_dot_53: -223474356965102579
+      100gauge_dot_54: -370710889366559181
+      100gauge_dot_55: 5372062209387105342
+      100gauge_dot_56: -5028865893637948348
+      100gauge_dot_57: 631033214663756037
+      100gauge_dot_58: 574112577563222273
+      100gauge_dot_59: 6973800045070996387
+      100gauge_dot_6: -8269485529860739035
+      100gauge_dot_60: 7460905093069114652
+      100gauge_dot_61: -1055066071987102702
+      100gauge_dot_62: 4809974523735851020
+      100gauge_dot_63: -7399615717356427798
+      100gauge_dot_64: -8282167781488111753
+      100gauge_dot_65: 4675926182873893409
+      100gauge_dot_66: -8258100648724992173
+      100gauge_dot_67: -1337480110481049749
+      100gauge_dot_68: 3310034156085293698
+      100gauge_dot_69: 4866681100165326088
+      100gauge_dot_7: -1632224215683732497
+      100gauge_dot_70: -890937936738235776
+      100gauge_dot_71: 6753604162919035216
+      100gauge_dot_72: 3517392926666837124
+      100gauge_dot_73: 780769195298710075
+      100gauge_dot_74: 4192172764741413659
+      100gauge_dot_75: -5979754500276453179
+      100gauge_dot_76: 1693563848085875659
+      100gauge_dot_77: -5879713960833236177
+      100gauge_dot_78: -5919018951801134884
+      100gauge_dot_79: -6840625435735189246
+      100gauge_dot_8: -1543235825976025054
+      100gauge_dot_80: 8191036408024144893
+      100gauge_dot_81: 3566240893412003764
+      100gauge_dot_82: 6615150401107052189
+      100gauge_dot_83: -7133512871484706663
+      100gauge_dot_84: -3395574053407719194
+      100gauge_dot_85: -4864020070759559119
+      100gauge_dot_86: -6939282707038857448
+      100gauge_dot_87: -1636614319897501435
+      100gauge_dot_88: -8213993348074245206
+      100gauge_dot_89: -7118446709896943352
+      100gauge_dot_9: -421753290104908513
+      100gauge_dot_90: -1949163576363672759
+      100gauge_dot_91: -3043276475063400338
+      100gauge_dot_92: 6574592291771231269
+      100gauge_dot_93: 3474985306556877155
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,25 @@
+{
+  "source": "画面レイアウト.psd",
+  "canvas": {"w": 1920, "h": 1080},
+  "scale": 0.5,
+  "parts": [
+    {"name": "100gauge_sita", "file": "100gauge_sita.png", "path": "ingeme/UI/Motivationgauge/Motivationgauge_100", "visible": true, "x": 111, "y": 122, "w": 595, "h": 65, "ux": -551.5, "uy": 385.5},
+    {"name": "100gauge_color", "file": "100gauge_color.png", "path": "ingeme/UI/Motivationgauge/Motivationgauge_100", "visible": true, "x": 111, "y": 122, "w": 595, "h": 65, "ux": -551.5, "uy": 385.5},
+    {"name": "100gauge_dot", "file": "100gauge_dot.png", "path": "ingeme/UI/Motivationgauge/Motivationgauge_100", "visible": true, "x": 115, "y": 124, "w": 310, "h": 59, "ux": -690, "uy": 386.5},
+    {"name": "100gauge_waku", "file": "100gauge_waku.png", "path": "ingeme/UI/Motivationgauge/Motivationgauge_100", "visible": true, "x": 110, "y": 121, "w": 598, "h": 68, "ux": -551, "uy": 385},
+    {"name": "100gauge_highlight", "file": "100gauge_highlight.png", "path": "ingeme/UI/Motivationgauge/Motivationgauge_100", "visible": true, "x": 676, "y": 133, "w": 18, "h": 13, "ux": -275, "uy": 400.5},
+    {"name": "100HPgauge_bese", "file": "100HPgauge_bese.png", "path": "ingeme/UI/HPgauge/HPgauge_100", "visible": true, "x": 126, "y": 195, "w": 61, "h": 51, "ux": -803.5, "uy": 319.5},
+    {"name": "100HPgauge_color", "file": "100HPgauge_color.png", "path": "ingeme/UI/HPgauge/HPgauge_100", "visible": true, "x": 127, "y": 196, "w": 59, "h": 48, "ux": -803.5, "uy": 320},
+    {"name": "100HPgauge_waku", "file": "100HPgauge_waku.png", "path": "ingeme/UI/HPgauge/HPgauge_100", "visible": true, "x": 126, "y": 195, "w": 61, "h": 51, "ux": -803.5, "uy": 319.5},
+    {"name": "textwind0", "file": "textwind0.png", "path": "ingeme/UI/textwindow", "visible": true, "x": 187, "y": 477, "w": 538, "h": 178, "ux": -504, "uy": -26},
+    {"name": "textwind02", "file": "textwind02.png", "path": "ingeme/UI/textwindow", "visible": true, "x": 180, "y": 430, "w": 556, "h": 260, "ux": -502, "uy": -20},
+    {"name": "calendar_body", "file": "calendar_body.png", "path": "ingeme/UI/calendar", "visible": true, "x": 1592, "y": 34, "w": 218, "h": 368, "ux": 741, "uy": 322},
+    {"name": "calendar_page", "file": "calendar_page.png", "path": "ingeme/UI/calendar", "visible": true, "x": 1515, "y": 154, "w": 268, "h": 250, "ux": 689, "uy": 261},
+    {"name": "item_drink", "file": "item_drink.png", "path": "ingeme/UI/item", "visible": true, "x": 1138, "y": 630, "w": 91, "h": 182, "ux": 223.5, "uy": -181},
+    {"name": "item_cap", "file": "item_cap.png", "path": "ingeme/UI/item", "visible": true, "x": 1240, "y": 677, "w": 137, "h": 139, "ux": 348.5, "uy": -206.5},
+    {"name": "Phon", "file": "Phon.png", "path": "ingeme/UI/smartphone", "visible": true, "x": 1531, "y": 635, "w": 389, "h": 445, "ux": 765.5, "uy": -317.5},
+    {"name": "choice_OK", "file": "choice_OK.png", "path": "ingeme/UI/smartphone/choice", "visible": true, "x": 1521, "y": 831, "w": 399, "h": 98, "ux": 760.5, "uy": -340},
+    {"name": "choice_NG", "file": "choice_NG.png", "path": "ingeme/UI/smartphone/choice", "visible": true, "x": 1521, "y": 942, "w": 399, "h": 98, "ux": 760.5, "uy": -451},
+    {"name": "tekixtwin03", "file": "tekixtwin03.png", "path": "ingeme/UI/smartphone", "visible": true, "x": 1407, "y": 519, "w": 446, "h": 288, "ux": 670, "uy": -123}
+  ]
+}

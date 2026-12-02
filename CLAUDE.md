@@ -16,6 +16,10 @@
 ## 外部素材
 - `外部素材/`（プロジェクト直下。Assets の外）の中で、**フォルダ名の数値が最も大きいフォルダ**を常に使う（例 `外部素材/261127`）。
 - 更新は Litasan から伝えられる。新しいフォルダが来たら差分を見て Assets に取り込み直す。
+- 新しいフォルダに一部の素材しか入っていないことがある（例：261128 は `in_chara.psb` だけ）。そのときは、入っていない素材は前のフォルダのものを使い続ける。
+- **外部素材は ②-1（原稿を描く画面）だけで使う**。ほかの画面は `Assets/Art/Temp` の仮素材で組む。
+- 取り込み先：UI `Assets/Art/UI`（PNG と `layout.json`、背景 `bg.png`）、キャラ `Assets/Art/Chara/chara_baked_x035.psb`、フォント `Assets/Art/Fonts`（TMP の動的フォントアセットも同じ場所）。
+- 素材に付いてくる仕様メモ（`UI_仕様共有.md`、`キャラ_仕様共有.md`）に従って組む。`layout.json` の名前と PNG の名前が違うもの（Phon→phone、textwind0→textwind01、tekixtwin03→textwind03）は、最初の組み立てのときにビルダーの `FileOf` で直した。
 - フォント：DelaSukoGothic（カレンダーの数字）、なぎの（カレンダーの中の文字）、M+A1 medium-24-1.2（本文）。
 
 ## 環境
@@ -27,9 +31,28 @@
   - OneDrive の同期でファイルがロックされることがある。書き込みが失敗したら同期を疑う。
 - Windows 11。シェルは PowerShell（Git Bash も可）。
 
+## コードとシーン
+- `Assets/Scripts`：`Core`（状態・ロジック）、`Data`（GameBalance）、`UI`（画面）、`GameFlow.cs`（流れ）。
+- **画面は `Assets/Prefabs` のプレハブ**で、Unity 上で直接直す（外部制作者も配置を直す）。シーン `Assets/Scenes/Main.unity` はプレハブを置いて `GameFlow` でつなぐだけ。
+  - `DrawScreen`（②-1）…中に `Character`（psb のキャラ）と `DayResult`（今日の成果）が入れ子。
+  - `TempScreen`（行動選択・仮 HUD・ほかの行動の結果）、`Overlay`（全画面パネル）。
+  - 見た目・配置の直しはプレハブを開いて行う。シーン側で上書き（オーバーライド）しない。
+- ビルダー `Assets/Editor/MainSceneBuilder.cs`（`Dojin/Setup/Build Scene And Prefabs (first time only)`）は最初の一度だけ使った（2026-12-03）。`Assets/Prefabs` があると実行しない。
+- 素材が更新されたら、画像の差し替えはプレハブの中で行う。psb のキャラを組み直すときは、ビルダーの `BuildPsbCharacter` の考え方（psb のレイヤーの位置と重なり順を読んで並べる、`DrawCharacterRig` が動かす）で `Character` プレハブだけを作り直す。レイヤーの確認は `Dojin/Test/Dump PSB`（`Temp/psb_dump` に書き出す）。
+- 数値は `Assets/Data/GameBalance.asset`。シミュレーターは `Dojin/Test/Balance Sim`（コードの初期値で測る）。
+
+## テストの回し方
+- `unity command script recompile` → `script recompile_status` が completed になるまで待つ。
+- プレイ：`unity command editor.playmode start`。操作は `unity command editor invoke_menu --path "Dojin/Test/..."`（Press Overlay、Choose Draw など、Force Event、Phone=見る、Skip、Press Result、Speed x10、Log State）。
+- 撮影：`unity command capture game_view --output-path Screenshots/xxx.png`（`Screenshots/` は git に入れない）。状態は `unity command console get` の `[T]` の行。
+- **`script eval` / `script run` はこのプロジェクトでは使えない**（「String conversion error: Illegal byte sequence」で失敗。パスの日本語が原因らしい）。代わりにメニューを足して `invoke_menu` で呼ぶ。
+- メニューのパスは英字にする。
+
 ## git
 - `git init` 済み、Unity 用 `.gitignore` あり。コミットは turn の区切りで（タグ `turn-N`）。
+- **Dojin フォルダだけのリポジトリ**（リモートなし）。ほかのプロジェクト（HackSlashGuild など、`ドキュメント/Roblox/` の下）とは別。git の操作は必ず Dojin のフォルダで行い、ほかのリポジトリの履歴・設定と混ぜない。
+- `core.autocrlf=false`（Unity の LF をそのまま入れる）。
 - `.git` も OneDrive で同期される。同期中に git を操作すると壊れることがあるので、気になったら Litasan に相談する。
 
 ## 今の状態
-- 制作準備中（2026-11-27）。仕様書と未決事項を作成。turn:1 の範囲は Litasan の判断待ち。
+- turn:1（コアループの試作）を実装中。②-1 は外部素材 261202 で組み直し済み（2026-12-02）。画面をプレハブに分けた（2026-12-03、外部制作者との共同編集の準備）。GitHub `LitasanX/Dojin` を remote に登録、Git LFS 設定済み、`外部素材/` は git に入れない。2026-12-03 に turn:1 の途中までをコミットして push した。次はフォルダの引っ越しと外部制作者向けの手順書。
