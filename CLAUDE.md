@@ -18,7 +18,7 @@
 - 更新は Litasan から伝えられる。新しいフォルダが来たら差分を見て Assets に取り込み直す。
 - 新しいフォルダに一部の素材しか入っていないことがある（例：261128 は `in_chara.psb` だけ）。そのときは、入っていない素材は前のフォルダのものを使い続ける。
 - **外部素材は ②-1（原稿を描く画面）だけで使う**。ほかの画面は `Assets/Art/Temp` の仮素材で組む。
-- 取り込み先：UI `Assets/Art/UI`（PNG と `layout.json`、背景 `bg.png`）、キャラ `Assets/Art/Chara/chara_baked_x035.psb`、フォント `Assets/Art/Fonts`（TMP の動的フォントアセットも同じ場所）。
+- 取り込み先：UI `Assets/Art/UI`（PNG と `layout.json`、背景 `bg.png`）、キャラ `Assets/Art/Chara/chara_baked_x035.psb`、フォント `Assets/Art/Fonts`（TMP の動的フォントアセットも同じ場所）。動的フォントは保存するときとプレイを終えたときに中身を空に戻す（`Assets/Editor/DynamicFontKeeper.cs`）。git に毎回差分が出ないようにするため。
 - 素材に付いてくる仕様メモ（`UI_仕様共有.md`、`キャラ_仕様共有.md`）に従って組む。`layout.json` の名前と PNG の名前が違うもの（Phon→phone、textwind0→textwind01、tekixtwin03→textwind03）は、最初の組み立てのときにビルダーの `FileOf` で直した。
 - フォント：DelaSukoGothic（カレンダーの数字）、なぎの（カレンダーの中の文字）、M+A1 medium-24-1.2（本文）。
 
@@ -44,7 +44,7 @@
 - `unity command script recompile` → `script recompile_status` が completed になるまで待つ。
 - プレイ：`unity command editor.playmode start`。操作は `unity command editor invoke_menu --path "Dojin/Test/..."`（Press Overlay、Choose Draw など、Force Event、Phone=見る、Skip、Press Result、Speed x10、Log State）。
 - 撮影：`unity command capture game_view --output-path Screenshots/xxx.png`（`Screenshots/` は git に入れない）。状態は `unity command console get` の `[T]` の行。
-- **`script eval` / `script run` はこのプロジェクトでは使えない**（「String conversion error: Illegal byte sequence」で失敗。OneDrive の中にあったときのパスの日本語が原因らしい。移したあとは未確認）。代わりにメニューを足して `invoke_menu` で呼ぶ。
+- `unity command script eval --code "..."` が使える（OneDrive の中にあったときは、パスの日本語のせいで失敗していた。移したあと 2026-12-03 に確認）。中を調べるのに使う。プレイ中の操作は今までどおりテスト用メニューで。
 - メニューのパスは英字にする。
 
 ## 共同編集（2026-12-03〜）
