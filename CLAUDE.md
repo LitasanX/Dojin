@@ -6,7 +6,8 @@
 
 ## チーム
 - Litasan（判断・決定）、素材制作スタッフ、Five の三者。
-- Five の範囲：コーディング全部、Unity へのアセット実装（Five 以外が行う場合もある）、届いていない素材の仮作成（そのまま本番になることもある）、未決仕様の提案、数値バランスの一次設計、ADV などのテキスト。決めるのは Litasan。
+- Five の範囲：コーディング全部、届いていない素材の仮作成（そのまま本番になることもある）、未決仕様の提案、数値バランスの一次設計、ADV などのテキスト。決めるのは Litasan。
+- **絵素材の Unity への実装とアニメーションの実装は外部制作者さんに任せる**（2026-12-03、Litasan 決定）。Five は取り込み・配置・動きを作らず、コード側（流れ・数値・動きを流すきっかけの合図）で支える。必要な合図や欄は、外部制作者さんから Litasan 経由で頼まれたら足す。
 
 ## 書類
 - 仕様書（正本）：`spec/Dojin_仕様書.md`
@@ -15,7 +16,7 @@
 
 ## 外部素材
 - `外部素材/`（プロジェクト直下。Assets の外）の中で、**フォルダ名の数値が最も大きいフォルダ**を常に使う（例 `外部素材/261127`）。
-- 更新は Litasan から伝えられる。新しいフォルダが来たら差分を見て Assets に取り込み直す。
+- 更新は Litasan から伝えられる。②-1 の素材の取り込みは外部制作者さんが行う（2026-12-03 から。下の取り込み先・組み方の記録は、これまでの経緯として残す）。
 - 新しいフォルダに一部の素材しか入っていないことがある（例：261128 は `in_chara.psb` だけ）。そのときは、入っていない素材は前のフォルダのものを使い続ける。
 - **外部素材は ②-1（原稿を描く画面）だけで使う**。ほかの画面は `Assets/Art/Temp` の仮素材で組む。
 - 取り込み先：UI `Assets/Art/UI`（PNG と `layout.json`、背景 `bg.png`）、キャラ `Assets/Art/Chara/chara_baked_x035.psb`、フォント `Assets/Art/Fonts`（TMP の動的フォントアセットも同じ場所）。動的フォントは保存するときとプレイを終えたときに中身を空に戻す（`Assets/Editor/DynamicFontKeeper.cs`）。git に毎回差分が出ないようにするため。
@@ -37,7 +38,7 @@
   - `TempScreen`（行動選択・仮 HUD・ほかの行動の結果）、`Overlay`（全画面パネル）。
   - 見た目・配置の直しはプレハブを開いて行う。シーン側で上書き（オーバーライド）しない。
 - ビルダー `Assets/Editor/MainSceneBuilder.cs`（`Dojin/Setup/Build Scene And Prefabs (first time only)`）は最初の一度だけ使った（2026-12-03）。`Assets/Prefabs` があると実行しない。
-- 素材が更新されたら、画像の差し替えはプレハブの中で行う。psb のキャラを組み直すときは、ビルダーの `BuildPsbCharacter` の考え方（psb のレイヤーの位置と重なり順を読んで並べる、`DrawCharacterRig` が動かす）で `Character` プレハブだけを作り直す。レイヤーの確認は `Dojin/Test/Dump PSB`（`Temp/psb_dump` に書き出す）。
+- （2026-12-03 までの記録。今は外部制作者さんが行う）素材が更新されたら、画像の差し替えはプレハブの中で行う。psb のキャラを組み直すときは、ビルダーの `BuildPsbCharacter` の考え方（psb のレイヤーの位置と重なり順を読んで並べる、`DrawCharacterRig` が動かす）で `Character` プレハブだけを作り直す。レイヤーの確認は `Dojin/Test/Dump PSB`（`Temp/psb_dump` に書き出す）。
 - 数値は `Assets/Data/GameBalance.asset`。シミュレーターは `Dojin/Test/Balance Sim`（コードの初期値で測る）。
 
 ## テストの回し方
@@ -49,7 +50,7 @@
 
 ## 共同編集（2026-12-03〜）
 - 外部制作者さん（その人も Claude を使う）と GitHub `LitasanX/Dojin`（非公開）で共同編集する。手順と役割は `書類/共同編集の手順.md`（外部制作者さんとその Claude も読む）。
-- 外部制作者さんの担当は ②-1 の `DrawScreen`・`Character` プレハブと `Assets/Art/UI`・`Assets/Art/Chara` の素材、**UI の動き `Assets/Art/Anim`**（Animator。2026-12-03 から）、キャラの動きの数値（`DrawCharacterRig` のインスペクター）。Five はそこの配置・見た目・動きを変えない（変えたいときは Litasan に相談）。Five は「いつどの動きを流すか」（Animator のパラメーター：ボタン `Hover`/`Press`/`Interactable`、スマホ `Ringing`）を受け持つ。パラメーター名は外部制作者さんとの約束なので変えない。
+- 外部制作者さんの担当は ②-1 の `DrawScreen`・`Character` プレハブと `Assets/Art/UI`・`Assets/Art/Chara` の素材、**UI の動き `Assets/Art/Anim`**（Animator。2026-12-03 から）、キャラの動きの数値（`DrawCharacterRig` のインスペクター）。絵素材の実装とアニメーション（UI もキャラも）は全部外部制作者さん。Five はそこの配置・見た目・動きを変えない（変えたいときは Litasan に相談）。Five は「いつどの動きを流すか」（Animator のパラメーター：ボタン `Hover`/`Press`/`Interactable`、スマホ `Ringing`）を受け持つ。パラメーター名は外部制作者さんとの約束なので変えない。
 - Five がプレハブ・シーン・画像を直すときも、直す前に `git lfs locks` を見て、ほかの人がロックしていないか確かめる。push は Five が行ってよい（Litasan 了承、2026-12-03）。コミットしたら push まで行う。ロックも Five が行ってよいが、実行できないときは Litasan にコマンドを渡す。
 - 作業を始める前に、Litasan に最新を受け取ったか（pull）確かめる。
 
