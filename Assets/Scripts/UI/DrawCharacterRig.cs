@@ -17,7 +17,9 @@ namespace Dojin
         public RectTransform ahoge;      // hair_ahoge（頭の子）
         public RectTransform braidL, braidR;
         public RectTransform sideL, sideR;   // hair_front_L / R（頭の子）
-        public RectTransform hairCenter;     // hair_front_C（hair_highlight を子に持つ。頭の子）
+        public RectTransform hairCenter;     // hair_front_C（頭の子）
+        [Tooltip("hair_highlight。前髪の房より手前に出すため頭の直下に置き、hair_front_C と同じ角度で回す（Pivot は hair_front_C の回転の中心）")]
+        public RectTransform hairHighlight;
         public RectTransform brow;           // brow_panic（頭の子）
         public RectTransform fxSweat;        // fx_extra：焦っているときに出して、ぴくぴく
         [Header("表情（どれか1つだけ表示）")]
@@ -32,14 +34,14 @@ namespace Dojin
         public bool deadlineNear;
 
         struct Base { public Vector2 pos; public Quaternion rot; public Vector3 scale; }
-        Base bHead, bBody, bHand, bAhoge, bBraidL, bBraidR, bSideL, bSideR, bHairC, bBrow, bSweat;
+        Base bHead, bBody, bHand, bAhoge, bBraidL, bBraidR, bSideL, bSideR, bHairC, bHairHl, bBrow, bSweat;
         float t, nextBlink, blinkT = -1;
 
         void Awake()
         {
             bHead = Of(head); bBody = Of(body); bHand = Of(rightHand); bAhoge = Of(ahoge);
             bBraidL = Of(braidL); bBraidR = Of(braidR); bSideL = Of(sideL); bSideR = Of(sideR);
-            bHairC = Of(hairCenter); bBrow = Of(brow); bSweat = Of(fxSweat);
+            bHairC = Of(hairCenter); bHairHl = Of(hairHighlight); bBrow = Of(brow); bSweat = Of(fxSweat);
             nextBlink = Random.Range(1.5f, 3.5f);
         }
 
@@ -71,7 +73,9 @@ namespace Dojin
             float side = drawing ? 2.2f : 1.5f;
             Set(sideL, bSideL, Vector2.zero, Mathf.Sin(t * side * 1.3f + 1.1f) * 2.5f);
             Set(sideR, bSideR, Vector2.zero, Mathf.Sin(t * side * 1.3f) * 2.5f);
-            Set(hairCenter, bHairC, Vector2.zero, Mathf.Sin(t * 1.7f + 0.4f) * 0.6f);
+            float hairC = Mathf.Sin(t * 1.7f + 0.4f) * 0.6f;
+            Set(hairCenter, bHairC, Vector2.zero, hairC);
+            Set(hairHighlight, bHairHl, Vector2.zero, hairC);
             Set(ahoge, bAhoge, Vector2.zero, Mathf.Sin(t * (drawing ? 7f : 3f)) * (mode == Mode.Hot ? 12f : 6f));
 
             // 眉：焦っているときは少し上下

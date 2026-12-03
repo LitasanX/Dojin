@@ -8,7 +8,7 @@ namespace Dojin
 {
     /// <summary>
     /// 行動結果「原稿を描く」。10秒かけて描き、5秒で突発イベントを判定。
-    /// 通知が来たら時間を止めて「見る／ムシ」を選ばせる。見たら中身を少し出したまま再開する。机の上の栄養ドリンクを押すとブースト。
+    /// 通知が来たらスマホを出して画面を暗くし、時間を止めて「見る／ムシ」を選ばせる（スマホはふだん出さない）。見たら中身を少し出したまま再開する。机の上の栄養ドリンクを押すとブースト。
     /// 描き終えたら「今日の成果」のリザルトを出す。
     /// </summary>
     public class DrawScene : MonoBehaviour
@@ -21,6 +21,8 @@ namespace Dojin
         public Image ramenImage;
         public Button phoneButton;
         public RectTransform phoneRect;
+        [Tooltip("通知のときにスマホまわり以外を暗くする（NotifyDim）")]
+        public GameObject notifyDim;
         public GameObject phoneBubble;
         public TMP_Text phoneBubbleText;
         public GameObject playerBubble;
@@ -41,6 +43,7 @@ namespace Dojin
 
         enum Notify { None, Waiting, Done }
         const float MessageShowTime = 3f; // 見た通知の中身を出しておく時間
+        const float ChoiceDelay = 0.2f;   // 通知が来てから選択肢を出すまで（ゲームの時間が止まっていても進む）
 
         GameState s;
         GameBalance b;
@@ -51,6 +54,7 @@ namespace Dojin
         float progressMul;
         float hotUntil;
         float messageHideAt = -1;
+        float choicesAt = -1;             // 選択肢を出す時刻（unscaledTime）。-1 は出し済みか通知なし
 
         /// <summary>通知が来て、見るかスキップかを待っている。</summary>
         public bool EventPending => notify == Notify.Waiting;
@@ -81,8 +85,9 @@ namespace Dojin
             progressMul = 1f;
             hotUntil = 0;
             messageHideAt = -1;
+            choicesAt = -1;
             gameObject.SetActive(true);
-            phoneBubble.SetActive(false);
+            SetPhone(false); // 前の日の表示を残さない
             playerBubbleHot.SetActive(false);
             SetNotifyButtons(false);
             boostButton.interactable = true;
@@ -102,6 +107,11 @@ namespace Dojin
                 // 通知を見るかスキップするまで、時間を止める
                 if (Paused)
                 {
+                    if (choicesAt > 0 && Time.unscaledTime >= choicesAt)
+                    {
+                        choicesAt = -1;
+                        SetNotifyButtons(true);
+                    }
                     phoneRect.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(Time.time * 40f) * (Mathf.Repeat(Time.time, 1.2f) < 0.4f ? 4f : 0f));
                     yield return null;
                     continue;
@@ -109,7 +119,7 @@ namespace Dojin
                 phoneRect.localRotation = Quaternion.identity;
                 if (messageHideAt > 0 && Time.time >= messageHideAt)
                 {
-                    phoneBubble.SetActive(false);
+                    SetPhone(false);
                     messageHideAt = -1;
                 }
                 character.SetMode(boostUsed > 0 ? DrawCharacterRig.Mode.Hot : DrawCharacterRig.Mode.Drawing); // エナドリを飲んだら最後まで高速
@@ -131,9 +141,11 @@ namespace Dojin
                         pendingEvent = b.suddenEvents[rng.Next(b.suddenEvents.Count)];
                         // 選ぶまでは何の通知か分からないようにする
                         phoneBubbleText.text = "AIから通知が\n届きました";
+                        phoneRect.gameObject.SetActive(true);
                         phoneBubble.SetActive(true);
+                        if (notifyDim) notifyDim.SetActive(true);
                         notify = Notify.Waiting;
-                        SetNotifyButtons(true);
+                        choicesAt = Time.unscaledTime + ChoiceDelay; // 選択肢は少し遅れて出す
                         character.SetMode(DrawCharacterRig.Mode.Idle);
                         continue;
                     }
@@ -145,7 +157,7 @@ namespace Dojin
             }
             Progress01 = 1f;
             if (timerFill) timerFill.fillAmount = 1f;
-            phoneBubble.SetActive(false);
+            SetPhone(false); // 中身の表示中に終わったときも消す
             boostButton.interactable = false;
             if (ramenButton) ramenButton.interactable = false;
 
@@ -171,6 +183,20 @@ namespace Dojin
             skipButton.gameObject.SetActive(choose);
         }
 
+        /// <summary>スマホ一式（本体・ふきだし・選択肢・暗転）をまとめて出し入れする。</summary>
+        void SetPhone(bool on)
+        {
+            phoneRect.localRotation = Quaternion.identity;
+            phoneRect.gameObject.SetActive(on);
+            phoneBubble.SetActive(on);
+            if (notifyDim) notifyDim.SetActive(on);
+            SetNotifyButtons(false);
+            choicesAt = -1;
+        }
+
+        /// <summary>選択肢が出ていて、選べる。</summary>
+        bool CanChoose => notify == Notify.Waiting && choicesAt < 0;
+
         public void ClickBoost()
         {
             if (!BoostAvailable) return;
@@ -195,7 +221,7 @@ namespace Dojin
         /// <summary>通知を見る（スマホか「見る」を押す）。</summary>
         public void ClickPhone()
         {
-            if (notify != Notify.Waiting) return;
+            if (!CanChoose) return; // 選択肢が出るまでの 0.2 秒は反応しない
             notify = Notify.Done; // 見たらそのまま時間を進める
             var e = pendingEvent;
             var d = new Delta
@@ -212,6 +238,7 @@ namespace Dojin
             if (e.money != 0)
                 hud.Float(hud.moneyAnchor, $"{(e.money > 0 ? "+" : "")}{e.money:N0}円", e.money > 0);
             SetNotifyButtons(false);
+            if (notifyDim) notifyDim.SetActive(false); // 暗転はすぐ消す。スマホと中身は少し出しておく
             messageHideAt = Time.time + MessageShowTime;
         }
 
@@ -235,10 +262,9 @@ namespace Dojin
         /// <summary>通知を見ずに閉じる（ムシ）。</summary>
         public void ClickSkip()
         {
-            if (notify != Notify.Waiting) return;
+            if (!CanChoose) return;
             notify = Notify.Done;
-            phoneBubble.SetActive(false);
-            SetNotifyButtons(false);
+            SetPhone(false);
         }
     }
 }
