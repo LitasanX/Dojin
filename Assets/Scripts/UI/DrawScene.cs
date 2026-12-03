@@ -21,6 +21,8 @@ namespace Dojin
         public Image ramenImage;
         public Button phoneButton;
         public RectTransform phoneRect;
+        [Tooltip("スマホの動き（Assets/Art/Anim/Phone.controller）。通知を待っている間は Ringing を true にする")]
+        public Animator phoneAnimator;
         [Tooltip("通知のときにスマホまわり以外を暗くする（NotifyDim）")]
         public GameObject notifyDim;
         public GameObject phoneBubble;
@@ -112,11 +114,11 @@ namespace Dojin
                         choicesAt = -1;
                         SetNotifyButtons(true);
                     }
-                    phoneRect.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(Time.time * 40f) * (Mathf.Repeat(Time.time, 1.2f) < 0.4f ? 4f : 0f));
+                    SetRinging(true);
                     yield return null;
                     continue;
                 }
-                phoneRect.localRotation = Quaternion.identity;
+                SetRinging(false);
                 if (messageHideAt > 0 && Time.time >= messageHideAt)
                 {
                     SetPhone(false);
@@ -186,12 +188,19 @@ namespace Dojin
         /// <summary>スマホ一式（本体・ふきだし・選択肢・暗転）をまとめて出し入れする。</summary>
         void SetPhone(bool on)
         {
-            phoneRect.localRotation = Quaternion.identity;
             phoneRect.gameObject.SetActive(on);
             phoneBubble.SetActive(on);
             if (notifyDim) notifyDim.SetActive(on);
             SetNotifyButtons(false);
             choicesAt = -1;
+        }
+
+        static readonly int RingingId = Animator.StringToHash("Ringing");
+
+        void SetRinging(bool on)
+        {
+            if (phoneAnimator != null && phoneAnimator.isActiveAndEnabled && phoneAnimator.runtimeAnimatorController != null)
+                phoneAnimator.SetBool(RingingId, on);
         }
 
         /// <summary>選択肢が出ていて、選べる。</summary>

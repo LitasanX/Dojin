@@ -33,6 +33,37 @@ namespace Dojin
         [Tooltip("締切が近い（DrawScene が入れる）。汗を出す")]
         public bool deadlineNear;
 
+        // ここから下は動きの数値。インスペクターで直してよい（外部制作者さんも可。2026-12-03、Litasan）。角度は度、長さは px、速さは大きいほど速い
+        [Header("速さ")]
+        [Tooltip("エナドリを飲んだあと（Hot）の速さの倍率")] public float hotSpeed = 2f;
+        [Header("体：呼吸")]
+        public float breathSpeed = 2.2f;
+        [Tooltip("縦にふくらむ量（1 = 2倍）")] public float breathScale = 0.008f;
+        [Header("頭")]
+        [Tooltip("描いているときのうなずきの角度")] public float headNodAngle = 1.2f;
+        public float headNodSpeed = 3.1f;
+        [Tooltip("描いているときに下へ沈む量")] public float headNodDrop = 2f;
+        [Tooltip("待機中のゆらぎの角度")] public float headIdleAngle = 0.8f;
+        public float headIdleSpeed = 1.3f;
+        [Tooltip("呼吸で上下する量")] public float headBreathMove = 1.5f;
+        [Tooltip("疲れているとき：うつむく角度・下がる量")] public float tiredAngle = -4f, tiredDrop = 6f;
+        [Header("揺れもの（髪）")]
+        [Tooltip("肩のおさげの角度")] public float braidAngle = 7f;
+        public float braidSpeed = 2.4f;
+        [Tooltip("目の横の髪（hair_front_L / R）の角度")] public float sideAngle = 2.5f;
+        [Tooltip("前髪の真ん中とハイライトの角度")] public float hairCenterAngle = 0.6f;
+        [Tooltip("アホ毛の角度（ふだん・エナドリのあと）")] public float ahogeAngle = 6f, ahogeHotAngle = 12f;
+        [Header("右腕：カリカリ")]
+        public float strokeSpeed = 22f;
+        [Tooltip("横・縦に動く量")] public float strokeX = 4f, strokeY = 2.5f;
+        [Tooltip("ゆっくり横に流れる量")] public float strokeDrift = 5f;
+        public float strokeAngle = 3f;
+        [Header("汗・眉")]
+        [Tooltip("汗がぴくっと動く量")] public float sweatTwitch = 3f;
+        [Tooltip("焦っているときに眉が上下する量")] public float browMove = 2f;
+        [Header("まばたき")]
+        [Tooltip("まばたきの間隔（秒、この間でランダム）")] public float blinkIntervalMin = 2f, blinkIntervalMax = 4.5f;
+
         struct Base { public Vector2 pos; public Quaternion rot; public Vector3 scale; }
         Base bHead, bBody, bHand, bAhoge, bBraidL, bBraidR, bSideL, bSideR, bHairC, bHairHl, bBrow, bSweat;
         float t, nextBlink, blinkT = -1;
@@ -53,41 +84,41 @@ namespace Dojin
         {
             t += Time.deltaTime;
             bool drawing = mode == Mode.Drawing || mode == Mode.Hot;
-            float speed = mode == Mode.Hot ? 2f : 1f; // エナドリ後は2倍速
+            float speed = mode == Mode.Hot ? hotSpeed : 1f; // エナドリ後は速く
 
             // 体：呼吸
-            float breath = Mathf.Sin(t * 2.2f);
-            Set(body, bBody, Vector2.zero, 0, 1f, 1f + breath * 0.008f);
+            float breath = Mathf.Sin(t * breathSpeed);
+            Set(body, bBody, Vector2.zero, 0, 1f, 1f + breath * breathScale);
 
             // 頭：描いているときは小さくうなずく。疲れているとうつむく
-            float headRot = drawing ? Mathf.Sin(t * 3.1f * speed) * 1.2f : Mathf.Sin(t * 1.3f) * 0.8f;
-            float headY = breath * 1.5f + (drawing ? Mathf.Abs(Mathf.Sin(t * 6.2f * speed)) * -2f : 0f);
-            if (mode == Mode.Tired) { headRot = -4f + Mathf.Sin(t * 0.9f) * 1f; headY -= 6f; }
+            float headRot = drawing ? Mathf.Sin(t * headNodSpeed * speed) * headNodAngle : Mathf.Sin(t * headIdleSpeed) * headIdleAngle;
+            float headY = breath * headBreathMove + (drawing ? Mathf.Abs(Mathf.Sin(t * headNodSpeed * 2f * speed)) * -headNodDrop : 0f);
+            if (mode == Mode.Tired) { headRot = tiredAngle + Mathf.Sin(t * 0.9f) * 1f; headY -= tiredDrop; }
             Set(head, bHead, new Vector2(0, headY), headRot);
 
             // 揺れもの：頭の動きに少し遅れてついてくる
             Vector2 follow = new Vector2(0, headY);
-            float braidSpeed = 2.4f * (drawing ? 1.3f : 1f) * speed;
-            Set(braidL, bBraidL, follow, Mathf.Sin(t * braidSpeed + 0.5f) * 7f);
-            Set(braidR, bBraidR, follow, Mathf.Sin(t * braidSpeed) * 7f);
+            float bs = braidSpeed * (drawing ? 1.3f : 1f) * speed;
+            Set(braidL, bBraidL, follow, Mathf.Sin(t * bs + 0.5f) * braidAngle);
+            Set(braidR, bBraidR, follow, Mathf.Sin(t * bs) * braidAngle);
             float side = drawing ? 2.2f : 1.5f;
-            Set(sideL, bSideL, Vector2.zero, Mathf.Sin(t * side * 1.3f + 1.1f) * 2.5f);
-            Set(sideR, bSideR, Vector2.zero, Mathf.Sin(t * side * 1.3f) * 2.5f);
-            float hairC = Mathf.Sin(t * 1.7f + 0.4f) * 0.6f;
+            Set(sideL, bSideL, Vector2.zero, Mathf.Sin(t * side * 1.3f + 1.1f) * sideAngle);
+            Set(sideR, bSideR, Vector2.zero, Mathf.Sin(t * side * 1.3f) * sideAngle);
+            float hairC = Mathf.Sin(t * 1.7f + 0.4f) * hairCenterAngle;
             Set(hairCenter, bHairC, Vector2.zero, hairC);
             Set(hairHighlight, bHairHl, Vector2.zero, hairC);
-            Set(ahoge, bAhoge, Vector2.zero, Mathf.Sin(t * (drawing ? 7f : 3f)) * (mode == Mode.Hot ? 12f : 6f));
+            Set(ahoge, bAhoge, Vector2.zero, Mathf.Sin(t * (drawing ? 7f : 3f)) * (mode == Mode.Hot ? ahogeHotAngle : ahogeAngle));
 
             // 眉：焦っているときは少し上下
             bool panic = mode == Mode.Hot || mode == Mode.Tired || deadlineNear;
-            Set(brow, bBrow, new Vector2(0, panic ? Mathf.Abs(Mathf.Sin(t * 5f)) * 2f : 0f), 0);
+            Set(brow, bBrow, new Vector2(0, panic ? Mathf.Abs(Mathf.Sin(t * 5f)) * browMove : 0f), 0);
 
             // 右腕：カリカリ
             if (drawing)
             {
-                float s = t * 22f * speed;
-                var off = new Vector2(Mathf.Sin(s) * 4f + Mathf.Sin(s * 0.37f) * 5f, Mathf.Sin(s * 1.9f) * 2.5f);
-                Set(rightHand, bHand, off, Mathf.Sin(s * 0.8f) * 3f);
+                float s = t * strokeSpeed * speed;
+                var off = new Vector2(Mathf.Sin(s) * strokeX + Mathf.Sin(s * 0.37f) * strokeDrift, Mathf.Sin(s * 1.9f) * strokeY);
+                Set(rightHand, bHand, off, Mathf.Sin(s * 0.8f) * strokeAngle);
             }
             else Set(rightHand, bHand, new Vector2(0, breath * 1f), 0);
 
@@ -98,7 +129,7 @@ namespace Dojin
                 fxSweat.gameObject.SetActive(sweat);
                 if (sweat)
                 {
-                    float twitch = Mathf.Repeat(t, 0.6f) < 0.1f ? 3f : 0f;
+                    float twitch = Mathf.Repeat(t, 0.6f) < 0.1f ? sweatTwitch : 0f;
                     Set(fxSweat, bSweat, follow + new Vector2(twitch, twitch), 0);
                 }
             }
@@ -116,7 +147,7 @@ namespace Dojin
             {
                 blinkT += Time.deltaTime;
                 eye = blinkT < 0.05f ? 1 : blinkT < 0.12f ? 2 : blinkT < 0.17f ? 1 : baseEye;
-                if (blinkT >= 0.17f) { blinkT = -1; nextBlink = t + Random.Range(2f, 4.5f); }
+                if (blinkT >= 0.17f) { blinkT = -1; nextBlink = t + Random.Range(blinkIntervalMin, blinkIntervalMax); }
             }
             else eye = baseEye;
             eyeOpen.SetActive(eye == 0);

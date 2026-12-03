@@ -5,82 +5,55 @@ using UnityEngine.UI;
 namespace Dojin
 {
     /// <summary>
-    /// 机の上のアイテム・スマホの選択肢のちょっとした動き。
-    /// マウスを乗せると少し大きく揺れる、押すとぽよんと縮んで戻る、待機中はたまに小さく跳ねる（押せることを知らせる）。
+    /// 机の上のアイテム・スマホの選択肢の動きの合図を Animator に送る。動きそのものは Animator のクリップ（Assets/Art/Anim、外部制作者さんの担当）。
+    /// Animator は子の Art（絵）だけを動かすので、置いた位置が基準のまま変わらない。
+    /// 送る合図（Animator のパラメーター）：
+    ///   Hover（bool）…マウスが乗っていて押せる
+    ///   Press（trigger）…押した
+    ///   Interactable（bool）…押せる（押せないときは止める）
+    /// 出すたびに、最初の動き（待機）の始まりをランダムにずらす（アイテムどうしが同時に跳ねないように）。
     /// </summary>
     [RequireComponent(typeof(Button))]
     public class ItemButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler
     {
-        public float hoverScale = 1.05f;
-        [Tooltip("待機中に跳ねる間隔（秒）。0 で跳ねない")]
-        public float idleHopInterval = 3f;
-        public float idleHopHeight = 8f;
+        static readonly int HoverId = Animator.StringToHash("Hover");
+        static readonly int PressId = Animator.StringToHash("Press");
+        static readonly int InteractableId = Animator.StringToHash("Interactable");
+
+        [Tooltip("動かす Animator（なければ同じオブジェクトのもの）")]
+        public Animator animator;
 
         Button button;
-        RectTransform rt;
-        Vector2 basePos;
-        Vector3 baseScale;
-        bool hover;
-        float pressT = -1, hopT = -1, nextHop, wobbleT;
+        bool hover, needCycle;
 
         void Awake()
         {
             button = GetComponent<Button>();
-            rt = (RectTransform)transform;
-            basePos = rt.anchoredPosition;
-            baseScale = rt.localScale;
-            nextHop = Random.Range(1f, idleHopInterval + 1f);
+            if (animator == null) animator = GetComponent<Animator>();
         }
 
-        void OnDisable()
-        {
-            rt.anchoredPosition = basePos;
-            rt.localScale = baseScale;
-            rt.localRotation = Quaternion.identity;
-            hover = false; pressT = -1; hopT = -1;
-        }
+        void OnEnable() { hover = false; needCycle = true; }
+        void OnDisable() => hover = false;
 
-        public void OnPointerEnter(PointerEventData e) { if (button.interactable) { hover = true; wobbleT = 0; } }
+        public void OnPointerEnter(PointerEventData e) => hover = true;
         public void OnPointerExit(PointerEventData e) => hover = false;
-        public void OnPointerDown(PointerEventData e) { if (button.interactable) pressT = 0; }
+        public void OnPointerDown(PointerEventData e)
+        {
+            if (Ready && button.interactable) animator.SetTrigger(PressId);
+        }
+
+        bool Ready => animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null;
 
         void Update()
         {
-            float dt = Time.unscaledDeltaTime;
-            float s = 1f, y = 0f, rot = 0f;
-
-            if (hover && button.interactable)
+            if (!Ready) return;
+            if (needCycle)
             {
-                s = hoverScale;
-                wobbleT += dt;
-                rot = Mathf.Sin(wobbleT * 18f) * 4f * Mathf.Exp(-wobbleT * 4f); // 乗せた瞬間に軽く揺れる
+                needCycle = false;
+                animator.Play(animator.GetCurrentAnimatorStateInfo(0).fullPathHash, 0, Random.value);
             }
-
-            if (pressT >= 0)
-            {
-                pressT += dt;
-                // ぽよん：縮んで、少し行きすぎて戻る
-                float p = pressT / 0.3f;
-                s *= p < 0.3f ? Mathf.Lerp(1f, 0.88f, p / 0.3f) : 1f + Mathf.Sin((p - 0.3f) / 0.7f * Mathf.PI) * 0.06f * (1f - p);
-                if (p >= 1f) pressT = -1;
-            }
-
-            if (idleHopInterval > 0 && button.interactable && !hover)
-            {
-                nextHop -= dt;
-                if (nextHop <= 0 && hopT < 0) { hopT = 0; nextHop = idleHopInterval + Random.Range(-0.5f, 0.5f); }
-            }
-            if (hopT >= 0)
-            {
-                hopT += dt;
-                float p = hopT / 0.35f;
-                y = Mathf.Sin(Mathf.Clamp01(p) * Mathf.PI) * idleHopHeight;
-                if (p >= 1f) hopT = -1;
-            }
-
-            rt.localScale = baseScale * s;
-            rt.anchoredPosition = basePos + new Vector2(0, y);
-            rt.localRotation = Quaternion.Euler(0, 0, rot);
+            animator.SetBool(InteractableId, button.interactable);
+            animator.SetBool(HoverId, hover && button.interactable);
         }
     }
 }

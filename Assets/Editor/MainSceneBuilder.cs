@@ -261,9 +261,7 @@ namespace Dojin.EditorTools
             cb.highlightedColor = new Color(1f, 0.95f, 0.9f);
             cb.pressedColor = new Color(0.85f, 0.8f, 0.78f);
             btn.colors = cb;
-            var ib = img.gameObject.AddComponent<ItemButton>();
-            ib.hoverScale = 1.03f;
-            ib.idleHopInterval = 0;
+            img.gameObject.AddComponent<ItemButton>(); // 動きは Animator（2026-12-03 から。このビルダーはもう使わない）
             return btn;
         }
 

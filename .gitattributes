@@ -13,6 +13,8 @@
 # 2人で同時に直すとぶつかりやすい Unity のファイルもロックできるようにする（中身はテキストのまま）
 *.unity lockable
 *.prefab lockable
+*.anim lockable
+*.controller lockable
 
 # TMP のフォントアセット（中にアトラス画像を持つので大きい）
 *SDF.asset filter=lfs diff=lfs merge=lfs -text lockable

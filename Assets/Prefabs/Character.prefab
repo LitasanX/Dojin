@@ -956,6 +956,32 @@ MonoBehaviour:
   mode: 0
   motivation: 70
   deadlineNear: 0
+  hotSpeed: 2
+  breathSpeed: 2.2
+  breathScale: 0.008
+  headNodAngle: 1.2
+  headNodSpeed: 3.1
+  headNodDrop: 2
+  headIdleAngle: 0.8
+  headIdleSpeed: 1.3
+  headBreathMove: 1.5
+  tiredAngle: -4
+  tiredDrop: 6
+  braidAngle: 7
+  braidSpeed: 2.4
+  sideAngle: 2.5
+  hairCenterAngle: 0.6
+  ahogeAngle: 6
+  ahogeHotAngle: 12
+  strokeSpeed: 22
+  strokeX: 4
+  strokeY: 2.5
+  strokeDrift: 5
+  strokeAngle: 3
+  sweatTwitch: 3
+  browMove: 2
+  blinkIntervalMin: 2
+  blinkIntervalMax: 4.5
 --- !u!1 &6201095753778776198
 GameObject:
   m_ObjectHideFlags: 0
