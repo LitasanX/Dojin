@@ -45,7 +45,7 @@ namespace Dojin
 
         enum Notify { None, Waiting, Done }
         const float MessageShowTime = 3f; // 見た通知の中身を出しておく時間
-        const float ChoiceDelay = 0.2f;   // 通知が来てから選択肢を出すまで（ゲームの時間が止まっていても進む）
+        const float ChoiceDelay = 0.2f;   // 通知が来てから選択肢を出すまで（ゲームの時間が止まっていても進む）。選択肢の Appear の動きがこの値を前提にしているので、変えるときは外部制作者さんに伝える
 
         GameState s;
         GameBalance b;
@@ -121,7 +121,7 @@ namespace Dojin
                 SetRinging(false);
                 if (messageHideAt > 0 && Time.time >= messageHideAt)
                 {
-                    SetPhone(false);
+                    HidePhone();
                     messageHideAt = -1;
                 }
                 character.SetMode(boostUsed > 0 ? DrawCharacterRig.Mode.Hot : DrawCharacterRig.Mode.Drawing); // エナドリを飲んだら最後まで高速
@@ -159,7 +159,7 @@ namespace Dojin
             }
             Progress01 = 1f;
             if (timerFill) timerFill.fillAmount = 1f;
-            SetPhone(false); // 中身の表示中に終わったときも消す
+            HidePhone(); // 中身の表示中に終わったときも消す（右へ出ていく）
             boostButton.interactable = false;
             if (ramenButton) ramenButton.interactable = false;
 
@@ -196,11 +196,27 @@ namespace Dojin
         }
 
         static readonly int RingingId = Animator.StringToHash("Ringing");
+        static readonly int ShownId = Animator.StringToHash("Shown");
+
+        bool PhoneAnimatorReady => phoneAnimator != null && phoneAnimator.isActiveAndEnabled && phoneAnimator.runtimeAnimatorController != null;
+
+        /// <summary>
+        /// スマホを右へ出しながら消す（Animator の Shown を false。動きは Phone.controller の SlideOut、外部制作者さんの担当）。
+        /// ふきだし・選択肢・暗転はすぐ消す。スマホ本体は画面の外で止まったまま残り、次の Run の最初の SetPhone(false) で非表示になる。
+        /// </summary>
+        void HidePhone()
+        {
+            if (PhoneAnimatorReady) phoneAnimator.SetBool(ShownId, false);
+            else phoneRect.gameObject.SetActive(false);
+            phoneBubble.SetActive(false);
+            if (notifyDim) notifyDim.SetActive(false);
+            SetNotifyButtons(false);
+            choicesAt = -1;
+        }
 
         void SetRinging(bool on)
         {
-            if (phoneAnimator != null && phoneAnimator.isActiveAndEnabled && phoneAnimator.runtimeAnimatorController != null)
-                phoneAnimator.SetBool(RingingId, on);
+            if (PhoneAnimatorReady) phoneAnimator.SetBool(RingingId, on);
         }
 
         /// <summary>選択肢が出ていて、選べる。</summary>
@@ -273,7 +289,7 @@ namespace Dojin
         {
             if (!CanChoose) return;
             notify = Notify.Done;
-            SetPhone(false);
+            HidePhone();
         }
     }
 }

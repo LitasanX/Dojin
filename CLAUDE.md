@@ -50,7 +50,7 @@
 
 ## 共同編集（2026-12-03〜）
 - 外部制作者さん（その人も Claude を使う）と GitHub `LitasanX/Dojin`（非公開）で共同編集する。手順と役割は `書類/共同編集の手順.md`（外部制作者さんとその Claude も読む）。
-- 外部制作者さんの担当は ②-1 の `DrawScreen`・`Character` プレハブと `Assets/Art/UI`・`Assets/Art/Chara` の素材、**UI の動き `Assets/Art/Anim`**（Animator。2026-12-03 から）、キャラの動きの数値（`DrawCharacterRig` のインスペクター）。絵素材の実装とアニメーション（UI もキャラも）は全部外部制作者さん。Five はそこの配置・見た目・動きを変えない（変えたいときは Litasan に相談）。Five は「いつどの動きを流すか」（Animator のパラメーター：ボタン `Hover`/`Press`/`Interactable`、スマホ `Ringing`）を受け持つ。パラメーター名は外部制作者さんとの約束なので変えない。
+- 外部制作者さんの担当は ②-1 の `DrawScreen`・`Character` プレハブと `Assets/Art/UI`・`Assets/Art/Chara` の素材、**UI の動き `Assets/Art/Anim`**（Animator。2026-12-03 から）、キャラの動きの数値（`DrawCharacterRig` のインスペクター）。絵素材の実装とアニメーション（UI もキャラも）は全部外部制作者さん。Five はそこの配置・見た目・動きを変えない（変えたいときは Litasan に相談）。Five は「いつどの動きを流すか」（Animator のパラメーター：ボタン `Hover`/`Press`/`Interactable`、スマホ `Ringing`/`Shown`）を受け持つ。選択肢を出す 0.2秒（`DrawScene.ChoiceDelay`）は外部制作者さんの動きの前提なので、変えるときは伝える。パラメーター名は外部制作者さんとの約束なので変えない。
 - Five がプレハブ・シーン・画像を直すときも、直す前に `git lfs locks` を見て、ほかの人がロックしていないか確かめる。push は Five が行ってよい（Litasan 了承、2026-12-03）。コミットしたら push まで行う。ロックも Five が行ってよいが、実行できないときは Litasan にコマンドを渡す。
 - 作業を始める前に、Litasan に最新を受け取ったか（pull）確かめる。
 
