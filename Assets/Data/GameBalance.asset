@@ -61,25 +61,25 @@ MonoBehaviour:
   items:
   - id: 1
     name: "\u30A8\u30CA\u30C9\u30EA"
-    price: 1500
+    price: 400
     motivation: 20
     stamina: -1
     hint: "\u539F\u7A3F\u4E2D\u306B\u98F2\u3080\u3068\u3001\u3084\u308B\u6C17\u304C\u5927\u304D\u304F\u5897\u3048\u308B\uFF08\u4F53\u529B\u306F\u5C11\u3057\u6E1B\u308B\uFF09\u3002"
   - id: 2
     name: "\u9AD8\u7D1A\u30A8\u30CA\u30C9\u30EA"
-    price: 4000
+    price: 1200
     motivation: 40
     stamina: 0
     hint: "\u539F\u7A3F\u4E2D\u306B\u98F2\u3080\u3068\u3001\u3084\u308B\u6C17\u304C\u3068\u3066\u3082\u5927\u304D\u304F\u5897\u3048\u308B\u3002\u4F53\u529B\u306F\u6E1B\u3089\u306A\u3044\u3002"
   - id: 3
     name: "\u30AB\u30C3\u30D7\u9EBA"
-    price: 1000
+    price: 300
     motivation: 0
     stamina: 1
     hint: "\u539F\u7A3F\u4E2D\u306B\u98DF\u3079\u308B\u3068\u3001\u4F53\u529B\u304C\u5C11\u3057\u56DE\u5FA9\u3059\u308B\u3002"
   - id: 4
     name: "\u9AD8\u7D1A\u30AB\u30C3\u30D7\u9EBA"
-    price: 3000
+    price: 900
     motivation: 0
     stamina: 3
     hint: "\u539F\u7A3F\u4E2D\u306B\u98DF\u3079\u308B\u3068\u3001\u4F53\u529B\u304C\u5927\u304D\u304F\u56DE\u5FA9\u3059\u308B\u3002"

@@ -66,13 +66,13 @@ namespace Dojin
         [Header("アイテム（買い物・持ち帰り。2026-12-06、Litasan。値段と効果量は Five の仮）")]
         public List<ItemData> items = new List<ItemData>
         {
-            new ItemData { id = ItemId.Drink, name = "エナドリ", price = 1500, motivation = 20, stamina = -1,
+            new ItemData { id = ItemId.Drink, name = "エナドリ", price = 400, motivation = 20, stamina = -1,
                 hint = "原稿中に飲むと、やる気が大きく増える（体力は少し減る）。" },
-            new ItemData { id = ItemId.DrinkPremium, name = "高級エナドリ", price = 4000, motivation = 40,
+            new ItemData { id = ItemId.DrinkPremium, name = "高級エナドリ", price = 1200, motivation = 40,
                 hint = "原稿中に飲むと、やる気がとても大きく増える。体力は減らない。" },
-            new ItemData { id = ItemId.Ramen, name = "カップ麺", price = 1000, stamina = 1,
+            new ItemData { id = ItemId.Ramen, name = "カップ麺", price = 300, stamina = 1,
                 hint = "原稿中に食べると、体力が少し回復する。" },
-            new ItemData { id = ItemId.RamenPremium, name = "高級カップ麺", price = 3000, stamina = 3,
+            new ItemData { id = ItemId.RamenPremium, name = "高級カップ麺", price = 900, stamina = 3,
                 hint = "原稿中に食べると、体力が大きく回復する。" },
             new ItemData { id = ItemId.PermMotivation, name = "推しのアクリルスタンド", price = 12000,
                 hint = "机に飾ると、原稿で使うやる気が 20% 減る（ずっと）。" },
