@@ -118,6 +118,7 @@ MonoBehaviour:
   permStaminaFreeChance: 0.2
   oshiStrongDropChance: 0.3
   oshiStrongDropWeights: {x: 4, y: 4, z: 2}
+  startItems: 0100000003000000i
   suddenEvents:
   - preview: "\u63A8\u3057\u306E\u65B0\u60C5\u5831\u304C\u5C4A\u304D\u307E\u3057\u305F"
     message: "\u63A8\u3057\u306E\u65B0\u3057\u3044\u30D3\u30B8\u30E5\u30A2\u30EB\u304C\u516C\u958B\u3055\u308C\u305F\u3088\uFF01\n\u3084\u308B\u6C17\u304C\u6E67\u3044\u3066\u304D\u305F\uFF01"

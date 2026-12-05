@@ -99,7 +99,17 @@ namespace Dojin
         [Tooltip("持ち帰るアイテムの重み（缶バッジ・タオル・サイン色紙）")]
         public Vector3Int oshiStrongDropWeights = new Vector3Int(4, 4, 2);
 
+        [Tooltip("ゲームの最初に持っているもの（2026-12-06、Litasan：エナドリとカップ麺を1個ずつ）")]
+        public List<ItemId> startItems = new List<ItemId> { ItemId.Drink, ItemId.Ramen };
+
         public ItemData Item(ItemId id) => items.Find(i => i.id == id);
+
+        public Inventory StartInventory()
+        {
+            var inv = new Inventory();
+            foreach (var id in startItems) inv.Add(id);
+            return inv;
+        }
 
         [Header("突発イベント（スマホのAIの通知）")]
         public List<SuddenEventData> suddenEvents = new List<SuddenEventData>

@@ -15,9 +15,13 @@ namespace Dojin.EditorTools
         enum Policy { Planner, PlannerShop, ShopAlways, DrinkOnly, Random }
 
         [MenuItem("Dojin/Test/Balance Sim")]
-        public static void Run()
+        public static void Run() => Debug.Log(Measure(null));
+
+        /// <summary>コードの初期値に tweak をかけて測る（script eval から値を変えて試算する）。</summary>
+        public static string Measure(System.Action<GameBalance> tweak)
         {
             var b = ScriptableObject.CreateInstance<GameBalance>(); // コードの初期値で測る（アセットは測った後に作り直す）
+            tweak?.Invoke(b);
             var sb = new StringBuilder("[SIM] ");
             for (int st = 0; st < b.stages.Count; st++)
             {
@@ -34,14 +38,14 @@ namespace Dojin.EditorTools
                     sb.Append($"| st{st + 1} {p}: clear {100f * win / Runs:0.0}% days {(win > 0 ? days / (float)win : 0):0.0} sick/run {sickDays / (float)Runs:0.00} ");
                 }
             }
-            Debug.Log(sb.ToString());
+            return sb.ToString();
         }
 
         struct Result { public bool win; public int days; public int sick; }
 
         static Result Play(GameBalance b, int stage, Policy p, System.Random rng)
         {
-            var s = new GameState(b, stage);
+            var s = new GameState(b, stage, b.StartInventory());
             var res = new Result();
             for (int day = 1; day <= s.stage.days; day++)
             {

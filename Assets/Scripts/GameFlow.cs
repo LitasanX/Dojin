@@ -25,7 +25,7 @@ namespace Dojin
 
         public GameState State { get; private set; }
         /// <summary>持ち物（ステージをまたいで持ち越す）。</summary>
-        public Inventory Inventory { get; private set; } = new Inventory();
+        public Inventory Inventory { get; private set; }
         public string Phase { get; private set; } = "";
 
         System.Random rng;
@@ -35,6 +35,7 @@ namespace Dojin
         {
             Instance = this;
             Time.timeScale = 1f; // テストの倍速が残らないように
+            Inventory = balance.StartInventory(); // 最初からエナドリとカップ麺を1個ずつ
             rng = seed != 0 ? new System.Random(seed) : new System.Random();
             menu.Chosen += a => chosen = a;
             menu.Hide();
