@@ -49,7 +49,8 @@ namespace Dojin
             {
                 ActionType.SickRest => false,
                 ActionType.Draw => !s.ProgressDone,
-                ActionType.Job => s.motivation >= -b.jobMotivation && s.stamina >= -b.jobStamina,
+                ActionType.Job => (DebugSettings.noMotivationCost || s.motivation >= -b.jobMotivation)
+                                  && (DebugSettings.noStaminaCost || s.stamina >= -b.jobStamina),
                 _ => true,
             };
         }
@@ -162,6 +163,17 @@ namespace Dojin
         /// <summary>推し活（強）で時々アイテムを持ち帰る（2026-12-06、Litasan）。同じものをもう持っていたらもらえない。</summary>
         static ItemId RollOshiStrongDrop(GameState s, GameBalance b, System.Random rng)
         {
+            if (DebugSettings.oshiDropAlways)
+            {
+                // デバッグ：まだ持っていないものから必ず1つ
+                var free = new System.Collections.Generic.List<ItemId>();
+                foreach (var c in new[] { ItemId.CharmMotivation, ItemId.CharmStamina, ItemId.CharmBoth })
+                    if (s.inventory.HasRoomFor(c)) free.Add(c);
+                if (free.Count == 0) return ItemId.None;
+                var pick = free[rng.Next(free.Count)];
+                s.inventory.Add(pick);
+                return pick;
+            }
             if (rng.NextDouble() >= b.oshiStrongDropChance) return ItemId.None;
             var w = b.oshiStrongDropWeights;
             int total = Mathf.Max(1, w.x + w.y + w.z);
@@ -208,10 +220,12 @@ namespace Dojin
         {
             if (motivation != 0)
             {
+                if (motivation < 0 && DebugSettings.noMotivationCost) return 0;
                 int before = s.motivation;
                 s.AddMotivation(motivation);
                 return s.motivation - before;
             }
+            if (stamina < 0 && DebugSettings.noStaminaCost) return 0;
             int bs = s.stamina;
             s.AddStamina(stamina);
             return s.stamina - bs;

@@ -135,9 +135,11 @@ namespace Dojin
                 if (!checkedEvent && t >= b.suddenEventCheckTime)
                 {
                     checkedEvent = true;
-                    if (b.suddenEvents.Count > 0 && (forceEventForTest || rng.NextDouble() < b.suddenEventChance))
+                    if (b.suddenEvents.Count > 0 && (forceEventForTest || DebugSettings.forceEvent || rng.NextDouble() < b.suddenEventChance))
                     {
-                        pendingEvent = b.suddenEvents[rng.Next(b.suddenEvents.Count)];
+                        int ei = DebugSettings.forceEvent && DebugSettings.forcedEventIndex >= 0 && DebugSettings.forcedEventIndex < b.suddenEvents.Count
+                            ? DebugSettings.forcedEventIndex : rng.Next(b.suddenEvents.Count); // デバッグで通知を選べる
+                        pendingEvent = b.suddenEvents[ei];
                         // 選ぶまでは何の通知か分からないようにする
                         phoneBubbleText.text = "AIから通知が\n届きました";
                         phoneRect.gameObject.SetActive(true);

@@ -20,6 +20,7 @@ namespace Dojin.EditorTools
         /// <summary>コードの初期値に tweak をかけて測る（script eval から値を変えて試算する）。</summary>
         public static string Measure(System.Action<GameBalance> tweak)
         {
+            DebugSettings.Reset(); // デバッグの設定が残っていても測る値を変えない
             var b = ScriptableObject.CreateInstance<GameBalance>(); // コードの初期値で測る（アセットは測った後に作り直す）
             tweak?.Invoke(b);
             var sb = new StringBuilder("[SIM] ");
@@ -133,6 +134,7 @@ namespace Dojin.EditorTools
         {
             var premium = System.Array.ConvertAll(plan.prem.ToCharArray(), c => c == 'P');
             curPlan = plan;
+            DebugSettings.Reset();
             var b = ScriptableObject.CreateInstance<GameBalance>();
             tweak?.Invoke(b);
             var rng = new System.Random(4321);

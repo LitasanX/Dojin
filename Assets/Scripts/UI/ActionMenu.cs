@@ -14,13 +14,16 @@ namespace Dojin
         [Tooltip("買い物を開くボタン（日は進まない）")]
         public Button shopButton;
         public ShopPanel shop;
+        [Tooltip("デバッグの画面を開くボタン（Editor と開発ビルドだけ出す）")]
+        public Button debugButton;
+        public DebugPanel debugPanel;
 
         public event Action<ActionType> Chosen;
 
         GameState s;
         GameBalance b;
 
-        public bool ShopOpen => shop != null && shop.gameObject.activeSelf;
+        public bool ShopOpen => (shop != null && shop.gameObject.activeSelf) || (debugPanel != null && debugPanel.IsOpen);
 
         void Awake()
         {
@@ -32,6 +35,7 @@ namespace Dojin
             }
             if (shopButton) shopButton.onClick.AddListener(OpenShop);
             if (shop) shop.Closed += Refresh;
+            if (debugButton) debugButton.onClick.AddListener(OpenDebug);
         }
 
         public void Show(GameState state, GameBalance balance)
@@ -39,6 +43,8 @@ namespace Dojin
             s = state; b = balance;
             gameObject.SetActive(true);
             if (shop) shop.gameObject.SetActive(false);
+            if (debugPanel) debugPanel.Close();
+            if (debugButton) debugButton.gameObject.SetActive(DebugSettings.Enabled);
             Refresh();
         }
 
@@ -62,6 +68,21 @@ namespace Dojin
             hintText.text = "";
             shop.Open(s, b);
         }
+
+        public void OpenDebug()
+        {
+            if (debugPanel == null || s == null || !gameObject.activeSelf || !DebugSettings.Enabled) return;
+            debugPanel.Open(s, b);
+        }
+
+        /// <summary>デバッグの画面を閉じたら、選べる行動を合わせ直す（やる気・体力を変えたとき）。</summary>
+        void Update()
+        {
+            if (debugPanel != null && !debugPanel.IsOpen && debugWasOpen) Refresh();
+            debugWasOpen = debugPanel != null && debugPanel.IsOpen;
+        }
+
+        bool debugWasOpen;
 
         public void Hide()
         {

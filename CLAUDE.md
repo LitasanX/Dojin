@@ -45,6 +45,7 @@
 - `unity command script recompile` → `script recompile_status` が completed になるまで待つ。
 - プレイ：`unity command editor.playmode start`。タイトルから始まるので、まず `Dojin/Test/Title Start`。操作は `unity command editor invoke_menu --path "Dojin/Test/..."`（Press Overlay、Choose Draw など、Force Event、Phone=見る、Skip、Press Result、Speed x10、Log State）。
 - 撮影：`unity command capture game_view --output-path Screenshots/xxx.png`（`Screenshots/` は git に入れない）。状態は `unity command console get` の `[T]` の行。
+- プレイ中に `GameFlow.Instance` が null になることがある（再コンパイルのあと、プレイを止めずに続けたとき）。そのときはプレイを止めて始め直す。
 - `unity command script eval --code "..."` が使える（OneDrive の中にあったときは、パスの日本語のせいで失敗していた。移したあと 2026-12-03 に確認）。中を調べるのに使う。プレイ中の操作は今までどおりテスト用メニューで。
 - メニューのパスは英字にする。
 
@@ -61,7 +62,7 @@
 
 ## 今の状態（2026-12-06 時点。新しいセッションはここから読む）
 - **turn:1（コアループの試作）は終了**（タグ `turn-1`）。一周（行動選択 → 原稿を描く／ほかの行動 → 入稿判定 → リザルト、3ステージ）が動く。Litasan の判断：モックとしてひとまず OK。
-- **turn:2：②-1 以外の画面を少し作る（進行中）**。行動選択の調整（バイトの条件・買い物・持ち物・推し活（強）の持ち帰り）まで済み。エナドリ・カップ麺の値段、残り日数でもらえるコレクション（全9個）、タイトル画面（ゲームスタート・コレクションの一覧）まで済み（経緯の turn:2）。
+- **turn:2：②-1 以外の画面を少し作る（進行中）**。行動選択の調整（バイトの条件・買い物・持ち物・推し活（強）の持ち帰り）まで済み。エナドリ・カップ麺の値段、残り日数でもらえるコレクション（全9個）、タイトル画面（ゲームスタート・コレクションの一覧）、デバッグモード（行動選択の右下）まで済み（経緯の turn:2）。
 - ②-1 は外部制作者さんの担当（絵素材・アニメーション）。Five はコード側（流れ・数値・合図）。外部制作者さんの依頼で入れた合図：ボタン `Hover`/`Press`/`Interactable`、スマホ `Ringing`/`Shown`。
 - 共同編集：GitHub `LitasanX/Dojin`、Git LFS のロック、手順書 `書類/共同編集の手順.md`。作業の前に Litasan に pull したかを確かめる。
 - 持ち越し：確かめていないこと（21:9 の見え方、マウスで押したときの手ざわり、ステージ2・3 と全クリアまでの通し）、未実装のカレンダーの紙をめくる演出、仕様書の「未決事項」。
