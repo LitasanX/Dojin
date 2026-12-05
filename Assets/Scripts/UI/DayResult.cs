@@ -34,7 +34,7 @@ namespace Dojin
 
         public void Press() => pressed = true;
 
-        public IEnumerator Show(Snapshot before, Snapshot after, bool sick)
+        public IEnumerator Show(Snapshot before, Snapshot after, string noteText)
         {
             pressed = false;
             gameObject.SetActive(true);
@@ -60,7 +60,7 @@ namespace Dojin
                 deltas[i].color = d > 0 ? Up : d < 0 ? Down : Zero;
                 if (!pressed) yield return new WaitForSeconds(rowInterval);
             }
-            if (sick) note.text = "体調を崩してしまった…　明日は休むしかない";
+            note.text = noteText ?? "";
             pressed = false;
             nextButton.gameObject.SetActive(true);
             while (!pressed) yield return null;

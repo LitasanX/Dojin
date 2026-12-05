@@ -17,12 +17,15 @@ namespace Dojin
         public TMP_Text progressText;
         public TMP_Text moneyText;
         public TMP_Text feeText;
+        [Tooltip("持ち物の一覧（なくてもよい。②-1 には出さない）")]
+        public TMP_Text inventoryText;
         public RectTransform motivationAnchor, staminaAnchor, moneyAnchor, progressAnchor;
         public FloatText floatTemplate;
         [Tooltip("進捗の文字。{0} に％の数字が入る")]
         public string progressFormat = "進捗 {0}%";
 
         GameState s;
+        string shownInventory;
         float shownMot, shownSta, shownProg, shownMoney;
         const float Speed = 4f;
 
@@ -62,6 +65,23 @@ namespace Dojin
             int pct = Mathf.Abs(shownProg - s.Progress01) < 0.003f ? s.ProgressPercent : Mathf.FloorToInt(shownProg * 100f);
             if (progressText) progressText.text = string.Format(progressFormat, pct);
             if (moneyText) moneyText.text = $"{Mathf.RoundToInt(shownMoney):N0}円";
+            if (inventoryText) RefreshInventory();
+        }
+
+        void RefreshInventory()
+        {
+            var b = GameFlow.Instance != null ? GameFlow.Instance.balance : null;
+            if (b == null || s.inventory == null) return;
+            var sb = new System.Text.StringBuilder();
+            foreach (var id in s.inventory.All())
+            {
+                if (sb.Length > 0) sb.Append('\n');
+                sb.Append("・").Append(b.Item(id).name);
+            }
+            string text = sb.Length > 0 ? sb.ToString() : "なし";
+            if (text == shownInventory) return;
+            shownInventory = text;
+            inventoryText.text = text;
         }
 
         /// <summary>変化量を各表示のそばに浮かべる。</summary>

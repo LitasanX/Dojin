@@ -50,7 +50,6 @@ namespace Dojin
         GameState s;
         GameBalance b;
         int boostUsed;
-        int ramenUsed;
         SuddenEventData pendingEvent;
         Notify notify;
         float progressMul;
@@ -64,8 +63,10 @@ namespace Dojin
         public bool Paused => notify == Notify.Waiting;
         /// <summary>10秒のうちどこまで進んだか（0〜1）。</summary>
         public float Progress01 { get; private set; }
-        public bool BoostAvailable => s != null && !Paused && boostUsed < b.boostUsesPerDraw;
-        public bool RamenAvailable => s != null && !Paused && ramenUsed < b.ramenUsesPerDraw;
+        /// <summary>エナドリ（または高級エナドリ）を持っていて、今飲める。</summary>
+        public bool BoostAvailable => s != null && !Paused && s.inventory.drink != ItemId.None;
+        /// <summary>カップ麺（または高級カップ麺）を持っていて、今食べられる。</summary>
+        public bool RamenAvailable => s != null && !Paused && s.inventory.ramen != ItemId.None;
 
         void Awake()
         {
@@ -81,7 +82,6 @@ namespace Dojin
             s = state; b = balance;
             var before = DayResult.Snapshot.Of(s);
             boostUsed = 0;
-            ramenUsed = 0;
             pendingEvent = null;
             notify = Notify.None;
             progressMul = 1f;
@@ -92,10 +92,7 @@ namespace Dojin
             SetPhone(false); // 前の日の表示を残さない
             playerBubbleHot.SetActive(false);
             SetNotifyButtons(false);
-            boostButton.interactable = true;
-            boostImage.color = Color.white;
-            if (ramenButton) ramenButton.interactable = true;
-            if (ramenImage) ramenImage.color = Color.white;
+            RefreshItems(); // 持っているものだけ押せる（2026-12-06、Litasan）
             Progress01 = 0;
             character.motivation = s.motivation;
             character.deadlineNear = s.daysLeft <= 3;
@@ -165,6 +162,7 @@ namespace Dojin
 
             var d = ActionLogic.ResolveDraw(s, b, progressMul, rng);
             hud.ShowDelta(new Delta { motivation = d.motivation, stamina = d.stamina }); // 進捗はリザルトで見せる
+            if (!string.IsNullOrEmpty(d.note)) hud.Float(hud.motivationAnchor, d.note.Split('\n')[0], true);
             playerBubbleHot.SetActive(false);
             playerBubble.SetActive(true);
             playerBubbleText.text = d.becameSick ? "う…なんだか寒気が…" : d.progressPercent >= 15 ? "今日はたくさん進んだ！" : "今日はここまで…";
@@ -172,7 +170,9 @@ namespace Dojin
             yield return new WaitForSeconds(1.5f);
 
             // 今日の成果
-            yield return dayResult.Show(before, DayResult.Snapshot.Of(s), d.becameSick);
+            string note = d.note ?? "";
+            if (d.becameSick) note = (note.Length > 0 ? note + "\n" : "") + "体調を崩してしまった… 明日は休むしかない";
+            yield return dayResult.Show(before, DayResult.Snapshot.Of(s), note);
 
             playerBubble.SetActive(false);
             gameObject.SetActive(false);
@@ -222,25 +222,31 @@ namespace Dojin
         /// <summary>選択肢が出ていて、選べる。</summary>
         bool CanChoose => notify == Notify.Waiting && choicesAt < 0;
 
+        static readonly Color UsedColor = new Color(0.55f, 0.55f, 0.55f, 0.7f);
+
+        /// <summary>机の上のアイテムは、持っているときだけ押せる。持っていないときは灰色。</summary>
+        void RefreshItems()
+        {
+            bool hasDrink = s.inventory.drink != ItemId.None;
+            boostButton.interactable = hasDrink;
+            boostImage.color = hasDrink ? Color.white : UsedColor;
+            bool hasRamen = s.inventory.ramen != ItemId.None;
+            if (ramenButton) ramenButton.interactable = hasRamen;
+            if (ramenImage) ramenImage.color = hasRamen ? Color.white : UsedColor;
+        }
+
         public void ClickBoost()
         {
             if (!BoostAvailable) return;
+            var id = s.inventory.drink;
+            if (!ActionLogic.UseConsumable(id, s, b, out var d)) return;
             boostUsed++;
-            var d = new Delta
-            {
-                stamina = ActionLogic.Apply(s, 0, -b.boostStaminaCost),
-                motivation = ActionLogic.Apply(s, b.boostMotivation, 0),
-            };
             hud.ShowDelta(d);
             playerBubble.SetActive(false);
             playerBubbleHot.SetActive(true);
-            playerBubbleHotText.text = "キタキタキタ――！！";
+            playerBubbleHotText.text = id == ItemId.DrinkPremium ? "高級エナドリ、キタ――！！" : "キタキタキタ――！！";
             hotUntil = Time.time + 2.5f;
-            if (boostUsed >= b.boostUsesPerDraw)
-            {
-                boostButton.interactable = false;
-                boostImage.color = new Color(0.55f, 0.55f, 0.55f, 0.7f);
-            }
+            RefreshItems();
         }
 
         /// <summary>通知を見る（スマホか「見る」を押す）。</summary>
@@ -267,21 +273,18 @@ namespace Dojin
             messageHideAt = Time.time + MessageShowTime;
         }
 
-        /// <summary>カップラーメン：体力を少し回復（2026-12-02、Litasan）。</summary>
+        /// <summary>カップ麺：体力を回復（2026-12-02、Litasan）。持っているときだけ（2026-12-06）。</summary>
         public void ClickRamen()
         {
             if (!RamenAvailable) return;
-            ramenUsed++;
-            hud.ShowDelta(new Delta { stamina = ActionLogic.Apply(s, 0, b.ramenStamina) });
+            var id = s.inventory.ramen;
+            if (!ActionLogic.UseConsumable(id, s, b, out var d)) return;
+            hud.ShowDelta(d);
             playerBubbleHot.SetActive(false);
-            playerBubbleText.text = "ずるずる…ふぅ、生き返る～";
+            playerBubbleText.text = id == ItemId.RamenPremium ? "具だくさん…！ 体に染みる～" : "ずるずる…ふぅ、生き返る～";
             playerBubble.SetActive(true);
             hotUntil = Time.time + 2f; // セリフをしばらく残す
-            if (ramenUsed >= b.ramenUsesPerDraw)
-            {
-                ramenButton.interactable = false;
-                if (ramenImage) ramenImage.color = new Color(0.55f, 0.55f, 0.55f, 0.7f);
-            }
+            RefreshItems();
         }
 
         /// <summary>通知を見ずに閉じる（ムシ）。</summary>

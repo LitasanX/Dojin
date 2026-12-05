@@ -10,7 +10,6 @@ namespace Dojin
         OshiStrong, // 推し活（強）
         Job,        // バイト
         SickRest,   // 休む（強制）
-        // Shop は turn:2 以降
     }
 
     /// <summary>1ステージ中のプレイヤーの状態。</summary>
@@ -24,11 +23,14 @@ namespace Dojin
         public int money;
         public float progressRaw;
         public bool sick;
+        /// <summary>持ち物。ステージをまたいで同じものを使う（GameFlow が持つ）。</summary>
+        public Inventory inventory;
 
         GameBalance b;
 
-        public GameState(GameBalance balance, int stageIndex)
+        public GameState(GameBalance balance, int stageIndex, Inventory inventory = null)
         {
+            this.inventory = inventory ?? new Inventory();
             b = balance;
             this.stageIndex = stageIndex;
             stage = balance.stages[stageIndex];

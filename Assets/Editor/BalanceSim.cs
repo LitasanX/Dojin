@@ -12,7 +12,7 @@ namespace Dojin.EditorTools
     {
         const int Runs = 3000;
 
-        enum Policy { Planner, PlannerBoost, Random }
+        enum Policy { Planner, PlannerShop, ShopAlways, DrinkOnly, Random }
 
         [MenuItem("Dojin/Test/Balance Sim")]
         public static void Run()
@@ -62,12 +62,21 @@ namespace Dojin.EditorTools
                             ActionLogic.ApplyMoney(s, e.money);
                             mul = e.progressMultiplier;
                         }
-                        if (p == Policy.PlannerBoost && s.stamina < b.maxStamina)
-                            ActionLogic.Apply(s, 0, b.ramenStamina);
-                        if (p == Policy.PlannerBoost && s.stamina > 2)
+                        if (p == Policy.ShopAlways || p == Policy.DrinkOnly)
                         {
-                            ActionLogic.Apply(s, 0, -b.boostStaminaCost);
-                            ActionLogic.Apply(s, b.boostMotivation, 0);
+                            // お金があれば毎回買って使う（足りない分はあとでバイトで稼ぐ）
+                            if (p == Policy.ShopAlways && s.money >= b.Item(ItemId.Ramen).price) ActionLogic.Buy(ItemId.Ramen, s, b);
+                            if (s.money >= b.Item(ItemId.Drink).price) ActionLogic.Buy(ItemId.Drink, s, b);
+                            if (s.stamina < b.maxStamina) ActionLogic.UseConsumable(ItemId.Ramen, s, b, out _);
+                            if (s.stamina > 2) ActionLogic.UseConsumable(ItemId.Drink, s, b, out _);
+                        }
+                        if (p == Policy.PlannerShop)
+                        {
+                            // 入稿料に余るお金があれば、描く前にエナドリとカップ麺を買って使う（2026-12-06：持っているときだけ使える）
+                            TryBuy(s, b, ItemId.Ramen);
+                            TryBuy(s, b, ItemId.Drink);
+                            if (s.stamina < b.maxStamina) ActionLogic.UseConsumable(ItemId.Ramen, s, b, out _);
+                            if (s.stamina > 2) ActionLogic.UseConsumable(ItemId.Drink, s, b, out _);
                         }
                     }
                     ActionLogic.ResolveDraw(s, b, mul, rng);
@@ -79,6 +88,11 @@ namespace Dojin.EditorTools
             return res;
         }
 
+        static void TryBuy(GameState s, GameBalance b, ItemId id)
+        {
+            if (s.money - b.Item(id).price >= s.stage.fee) ActionLogic.Buy(id, s, b);
+        }
+
         static ActionType Choose(GameState s, GameBalance b, Policy p, System.Random rng)
         {
             if (s.sick) return ActionType.SickRest;
@@ -86,11 +100,13 @@ namespace Dojin.EditorTools
             {
                 var opts = new[] { ActionType.Draw, ActionType.Rest, ActionType.Oshi, ActionType.OshiStrong, ActionType.Job };
                 var a = opts[rng.Next(opts.Length)];
-                return a == ActionType.Draw && s.ProgressDone ? ActionType.Job : a;
+                if (a == ActionType.Draw && s.ProgressDone) a = ActionType.Job;
+                return ActionLogic.CanDo(a, s, b) ? a : ActionType.Rest;
             }
             int jobsNeeded = Mathf.Max(0, Mathf.CeilToInt((s.stage.fee - s.money) / (float)b.jobMoney));
-            if (s.ProgressDone) return ActionType.Job;
-            if (s.daysLeft <= jobsNeeded) return ActionType.Job;
+            bool canJob = ActionLogic.CanDo(ActionType.Job, s, b);
+            if (s.ProgressDone || s.daysLeft <= jobsNeeded)
+                return canJob ? ActionType.Job : s.stamina < -b.jobStamina ? ActionType.Rest : ActionType.Oshi;
             if (s.stamina <= b.sickStaminaThreshold) return ActionType.Rest;
             if (s.motivation < 35) return ActionType.Oshi;
             return ActionType.Draw;

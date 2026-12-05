@@ -10,6 +10,10 @@ namespace Dojin
         public int money;
         public int progressPercent;
         public bool becameSick;
+        /// <summary>この行動で手に入れたアイテム（推し活（強）の持ち帰り）。</summary>
+        public ItemId gotItem;
+        /// <summary>原稿で効いたアイテムの説明（今日の成果に出す）。空なら何もない。</summary>
+        public string note;
     }
 
     /// <summary>行動の結果の計算。画面に依存しない（シミュレーターからも使う）。</summary>
@@ -37,6 +41,31 @@ namespace Dojin
             _ => "",
         };
 
+        /// <summary>その行動を今選べるか。体調不良・進捗・バイトのコスト（2026-12-06、Litasan）を見る。</summary>
+        public static bool CanDo(ActionType a, GameState s, GameBalance b)
+        {
+            if (s.sick) return a == ActionType.SickRest;
+            return a switch
+            {
+                ActionType.SickRest => false,
+                ActionType.Draw => !s.ProgressDone,
+                ActionType.Job => s.motivation >= -b.jobMotivation && s.stamina >= -b.jobStamina,
+                _ => true,
+            };
+        }
+
+        /// <summary>選べない理由（カーソルを合わせたときに出す）。選べるなら null。</summary>
+        public static string WhyNot(ActionType a, GameState s, GameBalance b)
+        {
+            if (CanDo(a, s, b)) return null;
+            return a switch
+            {
+                ActionType.Draw => "原稿はもう完成している。",
+                ActionType.Job => "やる気か体力が足りなくて、バイトに行けない…\n（やる気 " + (-b.jobMotivation) + "・体力 " + (-b.jobStamina) + " 以上が必要）",
+                _ => null,
+            };
+        }
+
         /// <summary>原稿を描いた結果。やる気は「描き終えた時点」の値で計算する（ブースト・突発イベントが効く）。</summary>
         public static Delta ResolveDraw(GameState s, GameBalance b, float progressMultiplier, System.Random rng)
         {
@@ -47,8 +76,29 @@ namespace Dojin
             float gain = b.drawBaseGain * Mathf.Lerp(b.drawMulAtZero, b.drawMulAtMax, t) * progressMultiplier;
             s.AddProgress(gain);
 
-            d.motivation = Apply(s, -b.drawMotivationCost, 0);
-            d.stamina = Apply(s, 0, -b.drawStaminaCost);
+            // 推し活（強）の持ち帰り：次の原稿で1回だけ効く。サイン色紙は、缶バッジとタオルを両方持っていなければ先に使う
+            var inv = s.inventory;
+            bool freeMot = false, freeSta = false;
+            var notes = new System.Collections.Generic.List<string>();
+            if (inv.charmBoth && !(inv.charmMotivation && inv.charmStamina))
+            {
+                inv.charmBoth = false; freeMot = freeSta = true;
+                notes.Add(b.Item(ItemId.CharmBoth).name + "：やる気も体力も使わなかった");
+            }
+            else
+            {
+                if (inv.charmMotivation) { inv.charmMotivation = false; freeMot = true; notes.Add(b.Item(ItemId.CharmMotivation).name + "：やる気を使わなかった"); }
+                if (inv.charmStamina) { inv.charmStamina = false; freeSta = true; notes.Add(b.Item(ItemId.CharmStamina).name + "：体力を使わなかった"); }
+            }
+            if (!freeSta && inv.permStamina && rng.NextDouble() < b.permStaminaFreeChance)
+            {
+                freeSta = true;
+                notes.Add(b.Item(ItemId.PermStamina).name + "：体力を使わなかった");
+            }
+            int motCost = freeMot ? 0 : DrawMotivationCost(s, b);
+            d.motivation = Apply(s, -motCost, 0);
+            d.stamina = freeSta ? 0 : Apply(s, 0, -b.drawStaminaCost);
+            d.note = string.Join("\n", notes);
             d.progressPercent = s.ProgressPercent - beforePct;
 
             if (rng.NextDouble() < SickChance(s.stamina, b))
@@ -58,6 +108,10 @@ namespace Dojin
             }
             return d;
         }
+
+        /// <summary>原稿で使うやる気（推しのアクリルスタンドで減る）。</summary>
+        public static int DrawMotivationCost(GameState s, GameBalance b) =>
+            s.inventory.permMotivation ? Mathf.RoundToInt(b.drawMotivationCost * b.permMotivationCostRate) : b.drawMotivationCost;
 
         public static float SickChance(int stamina, GameBalance b)
         {
@@ -88,6 +142,7 @@ namespace Dojin
                     if (staLoss == 0 && moneyLoss == 0) staLoss = 1; // 何も減らない回はない
                     d.stamina = Apply(s, 0, -staLoss);
                     d.money = ApplyMoney(s, -moneyLoss);
+                    d.gotItem = RollOshiStrongDrop(s, b, rng);
                     break;
                 }
                 case ActionType.Job:
@@ -102,6 +157,50 @@ namespace Dojin
                     break;
             }
             return d;
+        }
+
+        /// <summary>推し活（強）で時々アイテムを持ち帰る（2026-12-06、Litasan）。同じものをもう持っていたらもらえない。</summary>
+        static ItemId RollOshiStrongDrop(GameState s, GameBalance b, System.Random rng)
+        {
+            if (rng.NextDouble() >= b.oshiStrongDropChance) return ItemId.None;
+            var w = b.oshiStrongDropWeights;
+            int total = Mathf.Max(1, w.x + w.y + w.z);
+            int r = rng.Next(total);
+            var id = r < w.x ? ItemId.CharmMotivation : r < w.x + w.y ? ItemId.CharmStamina : ItemId.CharmBoth;
+            if (!s.inventory.HasRoomFor(id)) return ItemId.None;
+            s.inventory.Add(id);
+            return id;
+        }
+
+        /// <summary>原稿中にエナドリ・カップ麺を使う。持っていなければ何もしない。</summary>
+        public static bool UseConsumable(ItemId id, GameState s, GameBalance b, out Delta d)
+        {
+            d = new Delta();
+            if (!s.inventory.Has(id)) return false;
+            var item = b.Item(id);
+            s.inventory.Remove(id);
+            if (item.stamina != 0) d.stamina = Apply(s, 0, item.stamina);
+            if (item.motivation != 0) d.motivation = Apply(s, item.motivation, 0);
+            return true;
+        }
+
+        /// <summary>買えるか。買えないときは理由を返す。</summary>
+        public static string WhyCannotBuy(ItemId id, GameState s, GameBalance b)
+        {
+            var item = b.Item(id);
+            if (s.inventory.Has(id)) return "もう持っている。";
+            if (!s.inventory.HasRoomFor(id))
+                return Inventory.IsDrink(id) ? "エナドリはどちらか1本しか持てない。" : "カップ麺はどちらか1個しか持てない。";
+            if (s.money < item.price) return "お金が足りない。";
+            return null;
+        }
+
+        public static bool Buy(ItemId id, GameState s, GameBalance b)
+        {
+            if (WhyCannotBuy(id, s, b) != null) return false;
+            s.AddMoney(-b.Item(id).price);
+            s.inventory.Add(id);
+            return true;
         }
 
         /// <summary>やる気・体力を足し、実際に変わった量を返す（上限・下限で切れた分を除く）。</summary>

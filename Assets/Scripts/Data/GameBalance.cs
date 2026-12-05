@@ -62,14 +62,44 @@ namespace Dojin
         public float drawDuration = 10f;
         public float suddenEventCheckTime = 5f;
         [Range(0, 1)] public float suddenEventChance = 0.4f;
-        public int boostStaminaCost = 1;
-        public int boostMotivation = 20;
-        [Tooltip("1回の原稿で使える回数")]
-        public int boostUsesPerDraw = 1;
-        [Tooltip("カップラーメンで回復する体力（2でハート1個）")]
-        public int ramenStamina = 1;
-        [Tooltip("1回の原稿でカップラーメンを食べられる回数")]
-        public int ramenUsesPerDraw = 1;
+
+        [Header("アイテム（買い物・持ち帰り。2026-12-06、Litasan。値段と効果量は Five の仮）")]
+        public List<ItemData> items = new List<ItemData>
+        {
+            new ItemData { id = ItemId.Drink, name = "エナドリ", price = 1500, motivation = 20, stamina = -1,
+                hint = "原稿中に飲むと、やる気が大きく増える（体力は少し減る）。" },
+            new ItemData { id = ItemId.DrinkPremium, name = "高級エナドリ", price = 4000, motivation = 40,
+                hint = "原稿中に飲むと、やる気がとても大きく増える。体力は減らない。" },
+            new ItemData { id = ItemId.Ramen, name = "カップ麺", price = 1000, stamina = 1,
+                hint = "原稿中に食べると、体力が少し回復する。" },
+            new ItemData { id = ItemId.RamenPremium, name = "高級カップ麺", price = 3000, stamina = 3,
+                hint = "原稿中に食べると、体力が大きく回復する。" },
+            new ItemData { id = ItemId.PermMotivation, name = "推しのアクリルスタンド", price = 12000,
+                hint = "机に飾ると、原稿で使うやる気が 20% 減る（ずっと）。" },
+            new ItemData { id = ItemId.PermStamina, name = "ゲーミングチェア", price = 12000,
+                hint = "原稿を描くとき、20% の確率で体力を使わない（ずっと）。" },
+            new ItemData { id = ItemId.CharmMotivation, name = "推しの缶バッジ",
+                hint = "次に原稿を描くとき、やる気を使わない。（推し活（強）でもらえることがある）" },
+            new ItemData { id = ItemId.CharmStamina, name = "推しのタオル",
+                hint = "次に原稿を描くとき、体力を使わない。（推し活（強）でもらえることがある）" },
+            new ItemData { id = ItemId.CharmBoth, name = "推しのサイン色紙",
+                hint = "次に原稿を描くとき、やる気も体力も使わない。（推し活（強）でもらえることがある）" },
+        };
+        [Tooltip("買い物に並べる順")]
+        public List<ItemId> shopItems = new List<ItemId>
+        {
+            ItemId.Drink, ItemId.DrinkPremium, ItemId.Ramen, ItemId.RamenPremium, ItemId.PermMotivation, ItemId.PermStamina,
+        };
+        [Tooltip("推しのアクリルスタンド：原稿で使うやる気の倍率")]
+        public float permMotivationCostRate = 0.8f;
+        [Range(0, 1), Tooltip("ゲーミングチェア：原稿で体力を使わない確率")]
+        public float permStaminaFreeChance = 0.2f;
+        [Range(0, 1), Tooltip("推し活（強）でアイテムを持ち帰る確率")]
+        public float oshiStrongDropChance = 0.3f;
+        [Tooltip("持ち帰るアイテムの重み（缶バッジ・タオル・サイン色紙）")]
+        public Vector3Int oshiStrongDropWeights = new Vector3Int(4, 4, 2);
+
+        public ItemData Item(ItemId id) => items.Find(i => i.id == id);
 
         [Header("突発イベント（スマホのAIの通知）")]
         public List<SuddenEventData> suddenEvents = new List<SuddenEventData>
@@ -94,6 +124,20 @@ namespace Dojin
         public int startMotivation = 70;
         public int startStamina = 10;
         public int startMoney = 5000;
+    }
+
+    [Serializable]
+    public class ItemData
+    {
+        public ItemId id;
+        public string name;
+        [Tooltip("0 なら買えない（持ち帰り専用）")]
+        public int price;
+        [Tooltip("原稿中に使ったときのやる気の増減")]
+        public int motivation;
+        [Tooltip("原稿中に使ったときの体力の増減")]
+        public int stamina;
+        [TextArea] public string hint;
     }
 
     [Serializable]

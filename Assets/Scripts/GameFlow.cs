@@ -24,6 +24,8 @@ namespace Dojin
         public int seed;
 
         public GameState State { get; private set; }
+        /// <summary>持ち物（ステージをまたいで持ち越す）。</summary>
+        public Inventory Inventory { get; private set; } = new Inventory();
         public string Phase { get; private set; } = "";
 
         System.Random rng;
@@ -58,7 +60,8 @@ namespace Dojin
 
         IEnumerator PlayStage(int index, System.Action<bool> result)
         {
-            State = new GameState(balance, index);
+            var inventoryAtStart = Inventory.Clone(); // 期限切れでやり直すときは、ここに戻す
+            State = new GameState(balance, index, Inventory);
             var st = State.stage;
             hud.Bind(State, true);
             character.SetMode(CharacterAnimator.Mode.Idle);
@@ -72,7 +75,7 @@ namespace Dojin
                 // ① 行動選択
                 Phase = "Select";
                 chosen = null;
-                menu.Show(State);
+                menu.Show(State, balance);
                 while (chosen == null || !IsAllowed(chosen.Value))
                 {
                     if (chosen != null) chosen = null; // 選べない行動は受け付けない
@@ -117,22 +120,20 @@ namespace Dojin
                     string why = !State.ProgressDone ? $"原稿が間に合わなかった…（進捗 {State.ProgressPercent}%）" : "入稿料が足りなかった…";
                     yield return overlay.ShowAndWait("締切を過ぎてしまった",
                         $"{why}\n\n（極道入稿は turn:2 で入れます）", "もう一度");
+                    Inventory = inventoryAtStart;
                     result(false);
                     yield break;
                 }
             }
         }
 
-        bool IsAllowed(ActionType a)
-        {
-            if (State.sick) return a == ActionType.SickRest;
-            if (a == ActionType.SickRest) return false;
-            if (a == ActionType.Draw && State.ProgressDone) return false;
-            return true;
-        }
+        bool IsAllowed(ActionType a) => !menu.ShopOpen && ActionLogic.CanDo(a, State, balance);
 
         // ---- テスト用（CLI の script eval から呼ぶ） ----
         public void TestChoose(ActionType a) => chosen = a;
         public void TestPressOverlay() => overlay.Press();
+        public void TestOpenShop() => menu.OpenShop();
+        public void TestCloseShop() => menu.shop.Close();
+        public bool TestBuy(ItemId id) => menu.shop.Buy(id);
     }
 }

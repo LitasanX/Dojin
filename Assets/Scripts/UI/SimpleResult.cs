@@ -33,6 +33,13 @@ namespace Dojin
             character.SetMode(a == ActionType.SickRest || a == ActionType.Job ? CharacterAnimator.Mode.Tired : CharacterAnimator.Mode.Happy);
             yield return new WaitForSeconds(0.4f);
             hud.ShowDelta(d);
+            if (d.gotItem != ItemId.None)
+            {
+                // 推し活（強）の持ち帰り
+                yield return new WaitForSeconds(1.2f);
+                playerBubbleText.text = $"{b.Item(d.gotItem).name}を\nもらっちゃった！";
+                hud.Float(hud.motivationAnchor, $"{b.Item(d.gotItem).name} を手に入れた", true);
+            }
             yield return new WaitForSeconds(duration);
             character.SetMode(CharacterAnimator.Mode.Idle);
             playerBubble.SetActive(false);
