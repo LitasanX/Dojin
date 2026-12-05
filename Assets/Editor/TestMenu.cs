@@ -8,6 +8,8 @@ namespace Dojin.EditorTools
     {
         static GameFlow F => GameFlow.Instance;
 
+        [MenuItem("Dojin/Test/Title Start")] static void TitleStart() => F.TestTitleStart();
+        [MenuItem("Dojin/Test/Title Collection")] static void TitleCollection() => F.TestTitleCollection();
         [MenuItem("Dojin/Test/Press Overlay")] static void Press() { F.TestPressOverlay(); Log(); }
         [MenuItem("Dojin/Test/Choose Draw")] static void Draw() => F.TestChoose(ActionType.Draw);
         [MenuItem("Dojin/Test/Choose Rest")] static void Rest() => F.TestChoose(ActionType.Rest);
@@ -26,6 +28,7 @@ namespace Dojin.EditorTools
         [MenuItem("Dojin/Test/Log State")] static void Log()
         {
             var s = F.State;
+            if (s == null) { Debug.Log("[T] phase=" + F.Phase); return; }
             foreach (var f in Object.FindObjectsByType<FloatText>(FindObjectsInactive.Exclude))
             {
                 var rt = (RectTransform)f.transform;

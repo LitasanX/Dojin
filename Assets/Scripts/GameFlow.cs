@@ -18,6 +18,8 @@ namespace Dojin
         public DrawScene drawScene;
         public SimpleResult simpleResult;
         public Overlay overlay;
+        [Tooltip("タイトル画面（起動するとここから始まる）")]
+        public TitleScreen title;
         [Tooltip("②-1 以外の画面（仮素材）のまとまり")]
         public GameObject tempScreen;
         [Tooltip("0 なら毎回ちがう乱数")]
@@ -47,6 +49,11 @@ namespace Dojin
 
         IEnumerator Start()
         {
+            if (title != null)
+            {
+                Phase = "Title";
+                yield return title.Run(balance);
+            }
             int stage = 0;
             while (stage < balance.stages.Count)
             {
@@ -129,6 +136,13 @@ namespace Dojin
             }
         }
 
+        void Update()
+        {
+            // 持ったことがあるアイテムを記録する（コレクションの一覧に出す）
+            if (State == null) return;
+            foreach (var id in State.inventory.All()) CollectionBook.Add(CollectionBook.ItemKey(id));
+        }
+
         bool IsAllowed(ActionType a) => !menu.ShopOpen && ActionLogic.CanDo(a, State, balance);
 
         /// <summary>入稿したときのコレクション。手に入れたものを足し、表示の文を返す（初めてのものに NEW）。</summary>
@@ -162,6 +176,8 @@ namespace Dojin
         // ---- テスト用（CLI の script eval から呼ぶ） ----
         public void TestChoose(ActionType a) => chosen = a;
         public void TestPressOverlay() => overlay.Press();
+        public void TestTitleStart() => title.PressStart();
+        public void TestTitleCollection() => title.OpenCollection();
         public void TestOpenShop() => menu.OpenShop();
         public void TestCloseShop() => menu.shop.Close();
         public bool TestBuy(ItemId id) => menu.shop.Buy(id);
