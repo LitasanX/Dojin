@@ -111,6 +111,20 @@ namespace Dojin
             return inv;
         }
 
+        [Header("コレクション（効果なし。早く入稿するともらえる。2026-12-06、Litasan）")]
+        public List<CollectionData> collection = new List<CollectionData>
+        {
+            new CollectionData { id = "s1_book", stage = 0, minDaysLeft = 0, name = "新刊の見本誌 Vol.1", description = "はじめての新刊。刷り上がった紙のにおいがする。" },
+            new CollectionData { id = "s1_early", stage = 0, minDaysLeft = 3, name = "印刷所のしおり", description = "早めの入稿のお礼にもらった、印刷所のロゴ入りしおり。" },
+            new CollectionData { id = "s1_best", stage = 0, minDaysLeft = 4, name = "表紙イラストの複製原画 Vol.1", description = "余裕をもって仕上げた表紙を、額に入れて飾れる大きさで。" },
+            new CollectionData { id = "s2_book", stage = 1, minDaysLeft = 0, name = "新刊の見本誌 Vol.2", description = "2冊目の新刊。前より少し厚くなった。" },
+            new CollectionData { id = "s2_early", stage = 1, minDaysLeft = 1, name = "印刷所のポストカード", description = "早めの入稿のお礼。季節の絵柄が入っている。" },
+            new CollectionData { id = "s2_best", stage = 1, minDaysLeft = 3, name = "表紙イラストの複製原画 Vol.2", description = "締切に追われずに描けた表紙。色の塗りがていねい。" },
+            new CollectionData { id = "s3_book", stage = 2, minDaysLeft = 0, name = "新刊の見本誌 Vol.3", description = "3冊目の新刊。ついにここまで来た。" },
+            new CollectionData { id = "s3_early", stage = 2, minDaysLeft = 1, name = "印刷所のトートバッグ", description = "常連さんだけがもらえる、印刷所の特製トート。" },
+            new CollectionData { id = "s3_best", stage = 2, minDaysLeft = 2, name = "表紙イラストの複製原画 Vol.3", description = "一番の大作の表紙。これを手にした人はほとんどいない。" },
+        };
+
         [Header("突発イベント（スマホのAIの通知）")]
         public List<SuddenEventData> suddenEvents = new List<SuddenEventData>
         {
@@ -148,6 +162,18 @@ namespace Dojin
         [Tooltip("原稿中に使ったときの体力の増減")]
         public int stamina;
         [TextArea] public string hint;
+    }
+
+    [Serializable]
+    public class CollectionData
+    {
+        public string id;
+        public string name;
+        [Tooltip("どのステージで手に入るか（0 から）")]
+        public int stage;
+        [Tooltip("入稿したときの残り日数がこれ以上なら手に入る（0＝入稿できたら）")]
+        public int minDaysLeft;
+        [TextArea] public string description;
     }
 
     [Serializable]

@@ -55,7 +55,7 @@ namespace Dojin
                 if (cleared) stage++;
             }
             Phase = "AllClear";
-            yield return overlay.ShowAndWait("全ステージクリア！", "おつかれさまでした！\n（全ステージクリアADV・スタッフクレジットは turn:3 以降）", "最初から");
+            yield return overlay.ShowAndWait("全ステージクリア！", CollectionListText(), "最初から");
             UnityEngine.SceneManagement.SceneManager.LoadScene(gameObject.scene.name);
         }
 
@@ -106,8 +106,9 @@ namespace Dojin
                     Phase = "StageClear";
                     character.SetMode(CharacterAnimator.Mode.Happy);
                     int usedDays = st.days - State.daysLeft + 1;
+                    int restDays = st.days - usedDays;
                     yield return overlay.ShowAndWait("入稿完了！",
-                        $"{st.name} クリア\n\nかかった日数 {usedDays}日 / {st.days}日\n残りのお金 {State.money:N0}円\n（入稿演出・ステージ間ADVは turn:2 以降）",
+                        $"{st.name} クリア\nかかった日数 {usedDays}日 / {st.days}日（残り {restDays}日）\n\n{CollectionText(index, restDays)}",
                         index + 1 < balance.stages.Count ? "次のステージへ" : "つぎへ");
                     result(true);
                     yield break;
@@ -129,6 +130,34 @@ namespace Dojin
         }
 
         bool IsAllowed(ActionType a) => !menu.ShopOpen && ActionLogic.CanDo(a, State, balance);
+
+        /// <summary>入稿したときのコレクション。手に入れたものを足し、表示の文を返す（初めてのものに NEW）。</summary>
+        string CollectionText(int stage, int restDays)
+        {
+            var sb = new System.Text.StringBuilder("手に入れたもの");
+            string next = null;
+            foreach (var c in balance.collection)
+            {
+                if (c.stage != stage) continue;
+                if (restDays >= c.minDaysLeft)
+                {
+                    bool isNew = CollectionBook.Add(c.id);
+                    sb.Append("\n・").Append(c.name).Append(isNew ? "  <color=#D83A5A>NEW</color>" : "");
+                }
+                else if (next == null) next = $"<size=28>残り {c.minDaysLeft}日以上で入稿すると、もう1つ手に入る</size>";
+            }
+            if (next != null) sb.Append("\n").Append(next);
+            return sb.ToString();
+        }
+
+        /// <summary>全ステージクリアの画面に出すコレクションの一覧（まだのものは ？？？）。</summary>
+        string CollectionListText()
+        {
+            var sb = new System.Text.StringBuilder($"<size=30>コレクション {CollectionBook.Count} / {balance.collection.Count}</size><size=24>");
+            foreach (var c in balance.collection)
+                sb.Append("\n").Append(CollectionBook.Has(c.id) ? c.name : "？？？");
+            return sb.Append("</size>").ToString();
+        }
 
         // ---- テスト用（CLI の script eval から呼ぶ） ----
         public void TestChoose(ActionType a) => chosen = a;
