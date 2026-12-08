@@ -21,6 +21,8 @@ namespace Dojin
         [Tooltip("来る通知：0＝ランダム、1〜＝GameBalance.suddenEvents の順")]
         public TMP_Dropdown eventDropdown;
         public Button backButton;
+        [Tooltip("タイトルに戻る（シーンを読み直す。持ち物・ステージは最初から）")]
+        public Button titleButton;
         [Tooltip("値を変えたら表示を合わせる HUD")]
         public Hud hud;
 
@@ -38,6 +40,7 @@ namespace Dojin
             moneyInput.onEndEdit.AddListener(v => SetMoney(v));
             eventDropdown.onValueChanged.AddListener(i => DebugSettings.forcedEventIndex = i - 1);
             backButton.onClick.AddListener(Close);
+            if (titleButton) titleButton.onClick.AddListener(BackToTitle);
         }
 
         public bool IsOpen => gameObject.activeSelf;
@@ -55,6 +58,13 @@ namespace Dojin
         }
 
         public void Close() => gameObject.SetActive(false);
+
+        /// <summary>タイトルに戻る（全ステージクリアの「最初から」と同じ。コレクションとデバッグの設定は残る）。</summary>
+        public void BackToTitle()
+        {
+            Time.timeScale = 1f;
+            UnityEngine.SceneManagement.SceneManager.LoadScene(gameObject.scene.name);
+        }
 
         public void SetMotivation(string v) { if (int.TryParse(v, out int n)) s.motivation = Mathf.Clamp(n, 0, b.maxMotivation); Refresh(); }
         public void SetStamina(string v) { if (int.TryParse(v, out int n)) s.stamina = Mathf.Clamp(n, 0, b.maxStamina); Refresh(); }

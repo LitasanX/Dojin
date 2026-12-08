@@ -45,7 +45,7 @@
 - `unity command script recompile` → `script recompile_status` が completed になるまで待つ。
 - プレイ：`unity command editor.playmode start`。タイトルから始まるので、まず `Dojin/Test/Title Start`。操作は `unity command editor invoke_menu --path "Dojin/Test/..."`（Press Overlay、Choose Draw など、Force Event、Phone=見る、Skip、Press Result、Speed x10、Log State）。
 - 撮影：`unity command capture game_view --output-path Screenshots/xxx.png`（`Screenshots/` は git に入れない）。状態は `unity command console get` の `[T]` の行。
-- プレイ中に `GameFlow.Instance` が null になることがある（再コンパイルのあと、プレイを止めずに続けたとき）。そのときはプレイを止めて始め直す。
+- 再コンパイルの直後は `editor.playmode start` が効かないことがある（`GameFlow.Instance` が null になる）。`Application.isPlaying` を確かめ、false ならもう一度 start する。
 - `unity command script eval --code "..."` が使える（OneDrive の中にあったときは、パスの日本語のせいで失敗していた。移したあと 2026-12-03 に確認）。中を調べるのに使う。プレイ中の操作は今までどおりテスト用メニューで。
 - メニューのパスは英字にする。
 
