@@ -63,6 +63,66 @@ namespace Dojin
         public float suddenEventCheckTime = 5f;
         [Range(0, 1)] public float suddenEventChance = 0.4f;
 
+        [Header("音（BGM。2026-12-08、Litasan。OtoLogic の素材：CC BY 4.0、クレジット表記が要る）")]
+        [Tooltip("タイトル〜アウトゲームと行動選択の BGM（himatubusi）。②-1 から戻ると続きから")]
+        public AudioClip titleBgm;
+        [Tooltip("②-1（原稿を描く）の BGM（Loop03、16秒のループ）")]
+        public AudioClip drawBgm;
+        [Range(0, 1)] public float bgmVolume = 0.5f;
+        [Header("効果音（2026-12-08、Litasan。OtoLogic の素材）")]
+        [Range(0, 1)] public float seVolume = 0.8f;
+        [Tooltip("ボタンを押したときの汎用音（エナドリ・カップ麺は除く）")]
+        public AudioClip seButton;
+        [Tooltip("スマホの通知が出るとき")]
+        public AudioClip seNotify;
+        [Tooltip("スマホの通知を見て、＋の効果だけがあったとき")]
+        public AudioClip seNotifyPlus;
+        [Tooltip("スマホの通知を見て、－の効果があったとき（＋が混ざっていても）")]
+        public AudioClip seNotifyMinus;
+        [Tooltip("今日の成果：体調を崩さなかった")]
+        public AudioClip seResultOk;
+        [Tooltip("今日の成果：体調を崩した")]
+        public AudioClip seResultSick;
+        [Tooltip("エナドリを使ったとき")]
+        public AudioClip seDrink;
+        [Tooltip("カップ麺を使ったとき")]
+        public AudioClip seRamen;
+
+        [Tooltip("②-1 の BGM のテンポ（Loop03 は 120。16秒＝32拍）")]
+        public float drawBgmBpm = 120f;
+        [Tooltip("②-1 の BGM の最初の拍の位置（秒）")]
+        public float drawBgmFirstBeat = 0f;
+
+        [Header("②-1 のふきだしの文字（試し。2026-12-08、Litasan。DrawScreen プレハブの値に掛ける）")]
+        [Tooltip("キャラのふきだし（ふつう・焦り）の文字の倍率")]
+        public float talkBubbleTextScale = 1.25f;
+        [Tooltip("スマホのふきだしの大きさの倍率（右下の角の位置は変えず、左上へ広げる）")]
+        public float phoneBubbleScale = 1.5f;
+        [Tooltip("スマホのふきだしの文字の倍率（見た目の大きさ。ふきだしの倍率も含めて）")]
+        public float phoneBubbleTextScale = 2f;
+        [Tooltip("スマホのふきだしの1行の文字数（これを超えると折り返す。2026-12-08、Litasan）")]
+        public int phoneBubbleLineChars = 12;
+
+        [Header("②-1 の拍の動き（2026-12-08、Litasan。パターン6を本採用。デバッグで切り替えて見比べられる）")]
+        [Tooltip("ふだんの動きのパターン（BeatMotion.Pattern の番号。6＝アイテムはダンス、ふきだし・カレンダーは拡縮、ゲージは変化したときだけ）")]
+        public int drawMotionPattern = 6;
+        [Tooltip("BGM が流れていないときの拍の速さ（流れているときは drawBgmBpm に合わせる）")]
+        public float beatBpm = 120f;
+        [Tooltip("左右に伸び縮み：横に伸びる割合")]
+        public float beatStretchX = 0.05f;
+        [Tooltip("拡縮：大きくなる割合")]
+        public float beatPulse = 0.04f;
+        [Tooltip("ダンス：傾く角度（度）")]
+        public float beatDanceLean = 1.75f;
+        [Tooltip("ダンス：傾くときに縦に伸びる割合")]
+        public float beatDanceStretch = 0.03f;
+        [Tooltip("パターン4〜6：ゲージ（やる気・ハート）の値が増えたときに大きくなる割合")]
+        public float gaugeChangePulse = 0.24f;
+        [Tooltip("パターン4〜6：ゲージ（やる気・ハート）の値が減ったときに斜めに揺れる角度（度）")]
+        public float gaugeMinusShake = 4f;
+        [Tooltip("ダンス：潰れるときに縦に縮む割合")]
+        public float beatDanceSquash = 0.07f;
+
         [Header("アイテム（買い物・持ち帰り。2026-12-06、Litasan。値段と効果量は Five の仮）")]
         public List<ItemData> items = new List<ItemData>
         {
@@ -128,11 +188,12 @@ namespace Dojin
         [Header("突発イベント（スマホのAIの通知）")]
         public List<SuddenEventData> suddenEvents = new List<SuddenEventData>
         {
-            new SuddenEventData { preview = "推しの新情報が届きました", message = "推しの新しいビジュアルが公開されたよ！\nやる気が湧いてきた！", motivation = 15 },
-            new SuddenEventData { preview = "フォロワーからのメッセージ", message = "「新刊楽しみにしてます！」\n…がんばろう。", motivation = 10, progressMultiplier = 1.1f },
-            new SuddenEventData { preview = "作業BGMのおすすめ", message = "集中できるBGMを流したよ。\n今日の筆がよく進む！", progressMultiplier = 1.3f },
-            new SuddenEventData { preview = "タイムラインが盛り上がっています", message = "つい1時間SNSを見てしまった…", motivation = 5, progressMultiplier = 0.7f },
-            new SuddenEventData { preview = "サブスクの更新のお知らせ", message = "動画サービスの料金が引き落とされました。", money = -1500 },
+            // 文は 2026-12-08 に Litasan が直した（改行の位置もこのとおり。1行12文字まで）
+            new SuddenEventData { preview = "推しの新情報が届きました", message = "推しの新ビジュアル公開！\nやる気が湧いてきた～！", motivation = 15 },
+            new SuddenEventData { preview = "フォロワーからのメッセージ", message = "「新刊楽しみです！」\n…がんばろう。", motivation = 10, progressMultiplier = 1.1f },
+            new SuddenEventData { preview = "推しの新曲のお知らせ", message = "推しの新曲が視聴できる！\n筆に魂がこもった…！", progressMultiplier = 1.3f },
+            new SuddenEventData { preview = "タイムラインが盛り上がっています", message = "村が活性化している！\nつい貼り付いてしまった…", motivation = 5, progressMultiplier = 0.7f },
+            new SuddenEventData { preview = "サブスクの更新のお知らせ", message = "動画サブスクの料金が\n引き落とされました。", money = -1500 },
         };
     }
 

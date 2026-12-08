@@ -45,6 +45,7 @@ namespace Dojin
 
         enum Notify { None, Waiting, Done }
         const float MessageShowTime = 3f; // 見た通知の中身を出しておく時間
+        const float LineFreezeTime = 1f;  // 原稿の終わりのこの秒数前からは、キャラのセリフを替えない
         const float ChoiceDelay = 0.2f;   // 通知が来てから選択肢を出すまで（ゲームの時間が止まっていても進む）。選択肢の Appear の動きがこの値を前提にしているので、変えるときは外部制作者さんに伝える
 
         GameState s;
@@ -86,9 +87,15 @@ namespace Dojin
             notify = Notify.None;
             progressMul = 1f;
             hotUntil = 0;
+            talkHidden = hotHidden = false;
             messageHideAt = -1;
             choicesAt = -1;
             gameObject.SetActive(true);
+            ApplyBubbleTuning();
+            var beat = GetComponent<BeatMotion>();
+            if (beat == null) beat = gameObject.AddComponent<BeatMotion>();
+            beat.Begin(balance, s);
+            if (GameFlow.Instance != null) GameFlow.Instance.Bgm.Play(balance.drawBgm, balance.bgmVolume, restart: true); // ②-1 の BGM（毎回頭から）
             SetPhone(false); // 前の日の表示を残さない
             playerBubbleHot.SetActive(false);
             SetNotifyButtons(false);
@@ -124,7 +131,8 @@ namespace Dojin
                 character.SetMode(boostUsed > 0 ? DrawCharacterRig.Mode.Hot : DrawCharacterRig.Mode.Drawing); // エナドリを飲んだら最後まで高速
                 character.motivation = s.motivation;
 
-                if (t >= nextLine && Time.time >= hotUntil)
+                // 終わりの1秒前からはセリフを替えない（リザルトの直前に切り替わってちらついて見えるため。2026-12-08、Litasan）
+                if (t >= nextLine && Time.time >= hotUntil && t < b.drawDuration - LineFreezeTime)
                 {
                     playerBubbleHot.SetActive(false);
                     var lines = s.motivation >= 60 ? LinesHigh : s.motivation >= 25 ? LinesMid : LinesLow;
@@ -146,6 +154,7 @@ namespace Dojin
                         phoneBubble.SetActive(true);
                         if (notifyDim) notifyDim.SetActive(true);
                         notify = Notify.Waiting;
+                        SePlayer.Play(b.seNotify);
                         choicesAt = Time.unscaledTime + ChoiceDelay; // 選択肢は少し遅れて出す
                         character.SetMode(DrawCharacterRig.Mode.Idle);
                         continue;
@@ -174,11 +183,63 @@ namespace Dojin
             // 今日の成果
             string note = d.note ?? "";
             if (d.becameSick) note = (note.Length > 0 ? note + "\n" : "") + "体調を崩してしまった… 明日は休むしかない";
-            yield return dayResult.Show(before, DayResult.Snapshot.Of(s), note);
+            yield return dayResult.Show(before, DayResult.Snapshot.Of(s), note, d.becameSick ? b.seResultSick : b.seResultOk);
 
             playerBubble.SetActive(false);
+            if (GameFlow.Instance != null) GameFlow.Instance.Bgm.Stop();
             gameObject.SetActive(false);
             onDone?.Invoke(d);
+        }
+
+        // ---- ふきだしの文字の大きさの試し（2026-12-08、Litasan。プレハブの値を覚えておき、GameBalance の倍率を掛ける） ----
+        float baseTalkSize = -1, baseHotSize, basePhoneTextSize;
+        Vector3 basePhoneBubbleScale;
+        Vector2 basePhoneBubblePos;
+
+        void ApplyBubbleTuning()
+        {
+            var bubble = (RectTransform)phoneBubble.transform;
+            if (baseTalkSize < 0)
+            {
+                baseTalkSize = playerBubbleText.fontSize;
+                baseHotSize = playerBubbleHotText.fontSize;
+                basePhoneTextSize = phoneBubbleText.fontSize;
+                basePhoneBubbleScale = bubble.localScale;
+                basePhoneBubblePos = bubble.anchoredPosition;
+            }
+            playerBubbleText.fontSize = baseTalkSize * b.talkBubbleTextScale;
+            playerBubbleHotText.fontSize = baseHotSize * b.talkBubbleTextScale;
+            float k = Mathf.Max(0.1f, b.phoneBubbleScale);
+            bubble.localScale = basePhoneBubbleScale * k;
+            // 右下の角は動かさず、左上へ広げる（下の選択肢に重ならない・右の端からはみ出さない）
+            float w = bubble.rect.width * basePhoneBubbleScale.x, h = bubble.rect.height * basePhoneBubbleScale.y;
+            bubble.anchoredPosition = basePhoneBubblePos + new Vector2(-w * (k - 1f) * (1f - bubble.pivot.x), h * (k - 1f) * bubble.pivot.y);
+            phoneBubbleText.fontSize = basePhoneTextSize * b.phoneBubbleTextScale / k;
+            // 1行 phoneBubbleLineChars 文字で折り返す（全角1文字＝1em。少しだけ余裕をもたせ、1文字多いと入らない幅にする。2026-12-08、Litasan）
+            if (b.phoneBubbleLineChars > 0)
+            {
+                float width = phoneBubbleText.fontSize * (b.phoneBubbleLineChars + 0.2f) + phoneBubbleText.margin.x + phoneBubbleText.margin.z;
+                phoneBubbleText.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+            }
+        }
+
+        // ---- スマホのふきだしが出ている間は、キャラのふきだしを出さない（2026-12-08、Litasan） ----
+        bool talkHidden, hotHidden;
+
+        void LateUpdate()
+        {
+            if (phoneBubble.activeInHierarchy)
+            {
+                if (playerBubble.activeSelf) { playerBubble.SetActive(false); talkHidden = true; hotHidden = false; }
+                if (playerBubbleHot.activeSelf) { playerBubbleHot.SetActive(false); hotHidden = true; talkHidden = false; }
+            }
+            else if (talkHidden || hotHidden)
+            {
+                // スマホのふきだしが消えたら、隠していたほうを出し直す
+                if (hotHidden && Time.time < hotUntil) playerBubbleHot.SetActive(true);
+                else playerBubble.SetActive(true);
+                talkHidden = hotHidden = false;
+            }
         }
 
         void SetNotifyButtons(bool choose)
@@ -243,10 +304,11 @@ namespace Dojin
             var id = s.inventory.drink;
             if (!ActionLogic.UseConsumable(id, s, b, out var d)) return;
             boostUsed++;
+            SePlayer.Play(b.seDrink);
             hud.ShowDelta(d);
             playerBubble.SetActive(false);
             playerBubbleHot.SetActive(true);
-            playerBubbleHotText.text = id == ItemId.DrinkPremium ? "高級エナドリ、キタ――！！" : "キタキタキタ――！！";
+            playerBubbleHotText.text = id == ItemId.DrinkPremium ? "極上キタ――！！" : "キタキタキタ――！！";
             hotUntil = Time.time + 2.5f;
             RefreshItems();
         }
@@ -264,6 +326,11 @@ namespace Dojin
             };
             if (e.money != 0) ActionLogic.ApplyMoney(s, e.money); // 所持金はリザルトで見せる
             progressMul *= e.progressMultiplier;
+            // －の効果があればブザー、＋の効果だけならうれしい音（2026-12-08、Litasan）
+            bool plus = e.motivation > 0 || e.stamina > 0 || e.money > 0 || e.progressMultiplier > 1f;
+            bool minus = e.motivation < 0 || e.stamina < 0 || e.money < 0 || e.progressMultiplier < 1f;
+            if (minus) SePlayer.Play(b.seNotifyMinus);
+            else if (plus) SePlayer.Play(b.seNotifyPlus);
             phoneBubbleText.text = e.message;
             hud.ShowDelta(d);
             if (!Mathf.Approximately(e.progressMultiplier, 1f))
@@ -281,6 +348,7 @@ namespace Dojin
             if (!RamenAvailable) return;
             var id = s.inventory.ramen;
             if (!ActionLogic.UseConsumable(id, s, b, out var d)) return;
+            SePlayer.Play(b.seRamen);
             hud.ShowDelta(d);
             playerBubbleHot.SetActive(false);
             playerBubbleText.text = id == ItemId.RamenPremium ? "具だくさん…！ 体に染みる～" : "ずるずる…ふぅ、生き返る～";

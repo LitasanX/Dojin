@@ -15,6 +15,8 @@ namespace Dojin
         public Button noStaminaToggle;
         public Button forceEventToggle;
         public Button oshiDropToggle;
+        [Tooltip("②-1 の動きのパターンを順に切り替える（試し）")]
+        public Button beatToggle;
         public TMP_InputField motivationInput;
         public TMP_InputField staminaInput;
         public TMP_InputField moneyInput;
@@ -40,6 +42,7 @@ namespace Dojin
             moneyInput.onEndEdit.AddListener(v => SetMoney(v));
             eventDropdown.onValueChanged.AddListener(i => DebugSettings.forcedEventIndex = i - 1);
             backButton.onClick.AddListener(Close);
+            if (beatToggle) beatToggle.onClick.AddListener(() => { DebugSettings.beatPattern = (BeatMotion.Effective(b) + 1) % BeatMotion.PatternNames.Length; Refresh(); });
             if (titleButton) titleButton.onClick.AddListener(BackToTitle);
         }
 
@@ -76,6 +79,12 @@ namespace Dojin
             SetLabel(noStaminaToggle, "体力が減らない", DebugSettings.noStaminaCost);
             SetLabel(forceEventToggle, "スマホの通知が必ず来る", DebugSettings.forceEvent);
             SetLabel(oshiDropToggle, "推し活（強）で必ずアイテム", DebugSettings.oshiDropAlways);
+            if (beatToggle)
+            {
+                int n = BeatMotion.Effective(b);
+                bool isDefault = b != null && n == b.drawMotionPattern;
+                beatToggle.GetComponentInChildren<TMP_Text>().text = $"②-1 の動き：{(isDefault ? BeatMotion.PatternNames[n] + "（本採用）" : "<color=#D83A5A>" + BeatMotion.PatternNames[n] + "</color>")}";
+            }
             if (s == null) return;
             motivationInput.SetTextWithoutNotify(s.motivation.ToString());
             staminaInput.SetTextWithoutNotify(s.stamina.ToString());

@@ -20,11 +20,14 @@ namespace Dojin
         public static int forcedEventIndex = -1;
         /// <summary>推し活（強）で必ずアイテムを持ち帰る（まだ持っていないものから）。</summary>
         public static bool oshiDropAlways;
+        /// <summary>②-1 のキャラ以外の動きのパターン（BeatMotion.Pattern。0＝なし）。-1 なら GameBalance.drawMotionPattern（本採用の動き）。</summary>
+        public static int beatPattern = -1;
 
         public static void Reset()
         {
             noMotivationCost = noStaminaCost = forceEvent = oshiDropAlways = false;
             forcedEventIndex = -1;
+            beatPattern = -1;
         }
     }
 }

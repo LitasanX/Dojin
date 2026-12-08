@@ -10,6 +10,7 @@ namespace Dojin.EditorTools
 
         [MenuItem("Dojin/Test/Title Start")] static void TitleStart() => F.TestTitleStart();
         [MenuItem("Dojin/Test/Title Collection")] static void TitleCollection() => F.TestTitleCollection();
+        [MenuItem("Dojin/Test/Beat Next")] static void BeatNext() { DebugSettings.beatPattern = (BeatMotion.Effective(F.balance) + 1) % BeatMotion.PatternNames.Length; Debug.Log("[T] beat=" + BeatMotion.PatternNames[DebugSettings.beatPattern]); }
         [MenuItem("Dojin/Test/Press Overlay")] static void Press() { F.TestPressOverlay(); Log(); }
         [MenuItem("Dojin/Test/Choose Draw")] static void Draw() => F.TestChoose(ActionType.Draw);
         [MenuItem("Dojin/Test/Choose Rest")] static void Rest() => F.TestChoose(ActionType.Rest);

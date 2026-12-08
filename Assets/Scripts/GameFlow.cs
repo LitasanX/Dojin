@@ -26,6 +26,10 @@ namespace Dojin
         public int seed;
 
         public GameState State { get; private set; }
+        /// <summary>BGM（プレイ中に作る）。</summary>
+        public BgmPlayer Bgm { get; private set; }
+        /// <summary>効果音（プレイ中に作る）。</summary>
+        public SePlayer Se { get; private set; }
         /// <summary>持ち物（ステージをまたいで持ち越す）。</summary>
         public Inventory Inventory { get; private set; }
         public string Phase { get; private set; } = "";
@@ -36,6 +40,11 @@ namespace Dojin
         void Awake()
         {
             Instance = this;
+            Bgm = new GameObject("BGM").AddComponent<BgmPlayer>();
+            Bgm.transform.SetParent(transform, false);
+            Se = Bgm.gameObject.AddComponent<SePlayer>();
+            // シーンに AudioListener がないので、なければ BGM と一緒に置く（音が聞こえるように）
+            if (FindFirstObjectByType<AudioListener>() == null) Bgm.gameObject.AddComponent<AudioListener>();
             Time.timeScale = 1f; // テストの倍速が残らないように
             Inventory = balance.StartInventory(); // 最初からエナドリとカップ麺を1個ずつ
             rng = seed != 0 ? new System.Random(seed) : new System.Random();
@@ -49,10 +58,12 @@ namespace Dojin
 
         IEnumerator Start()
         {
+            HookButtonSe();
             if (title != null)
             {
                 Phase = "Title";
-                yield return title.Run(balance);
+                Bgm.Play(balance.titleBgm, balance.bgmVolume);
+                yield return title.Run(balance); // タイトルの曲は行動選択まで流し続ける（2026-12-08、Litasan）
             }
             int stage = 0;
             while (stage < balance.stages.Count)
@@ -80,8 +91,9 @@ namespace Dojin
 
             while (true)
             {
-                // ① 行動選択
+                // ① 行動選択（タイトルの曲。②-1 から戻ったら続きから）
                 Phase = "Select";
+                Bgm.Play(balance.titleBgm, balance.bgmVolume);
                 chosen = null;
                 menu.Show(State, balance);
                 while (chosen == null || !IsAllowed(chosen.Value))
@@ -133,6 +145,17 @@ namespace Dojin
                     result(false);
                     yield break;
                 }
+            }
+        }
+
+        /// <summary>ボタンを押したら汎用の効果音を鳴らす（エナドリ・カップ麺は自分の音があるので除く。コレクションの枠は押しても何も起きないので除く）。</summary>
+        void HookButtonSe()
+        {
+            foreach (var b in FindObjectsByType<UnityEngine.UI.Button>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (b == drawScene.boostButton || b == drawScene.ramenButton) continue;
+                if (b.GetComponent<CollectionCard>() != null) continue;
+                b.onClick.AddListener(() => SePlayer.Play(balance.seButton));
             }
         }
 

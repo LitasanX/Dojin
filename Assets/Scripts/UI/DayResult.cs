@@ -34,7 +34,7 @@ namespace Dojin
 
         public void Press() => pressed = true;
 
-        public IEnumerator Show(Snapshot before, Snapshot after, string noteText)
+        public IEnumerator Show(Snapshot before, Snapshot after, string noteText, AudioClip revealSe = null)
         {
             pressed = false;
             gameObject.SetActive(true);
@@ -61,6 +61,7 @@ namespace Dojin
                 if (!pressed) yield return new WaitForSeconds(rowInterval);
             }
             note.text = noteText ?? "";
+            SePlayer.Play(revealSe); // 全部の数字が出たところで鳴らす（体調を崩したかどうかで音を変える）
             pressed = false;
             nextButton.gameObject.SetActive(true);
             while (!pressed) yield return null;
