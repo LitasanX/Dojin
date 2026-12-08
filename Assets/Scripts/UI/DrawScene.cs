@@ -191,7 +191,10 @@ namespace Dojin
             onDone?.Invoke(d);
         }
 
-        // ---- ふきだしの文字の大きさの試し（2026-12-08、Litasan。プレハブの値を覚えておき、GameBalance の倍率を掛ける） ----
+        // ---- ふきだしの文字の大きさ（2026-12-08、Litasan） ----
+        // 外部制作者さんがプレハブにこの大きさを入れてくれる（2026-12-08 の返事）。それまでの間だけ、プレハブが「元の値」のときに倍率を掛ける。
+        // プレハブの値が元の値から変わっていたら（入れてもらったら）何もしない。二重に掛からないようにするため。入ったのを確かめたら、この処理と GameBalance の倍率を消す。
+        const float OldTalkSize = 34f, OldHotSize = 38f, OldPhoneTextSize = 22f;
         float baseTalkSize = -1, baseHotSize, basePhoneTextSize;
         Vector3 basePhoneBubbleScale;
         Vector2 basePhoneBubblePos;
@@ -207,15 +210,17 @@ namespace Dojin
                 basePhoneBubbleScale = bubble.localScale;
                 basePhoneBubblePos = bubble.anchoredPosition;
             }
-            playerBubbleText.fontSize = baseTalkSize * b.talkBubbleTextScale;
-            playerBubbleHotText.fontSize = baseHotSize * b.talkBubbleTextScale;
+            if (Mathf.Approximately(baseTalkSize, OldTalkSize)) playerBubbleText.fontSize = baseTalkSize * b.talkBubbleTextScale;
+            if (Mathf.Approximately(baseHotSize, OldHotSize)) playerBubbleHotText.fontSize = baseHotSize * b.talkBubbleTextScale;
+            if (!Mathf.Approximately(basePhoneTextSize, OldPhoneTextSize) || basePhoneBubbleScale != Vector3.one) return;
+
             float k = Mathf.Max(0.1f, b.phoneBubbleScale);
             bubble.localScale = basePhoneBubbleScale * k;
             // 右下の角は動かさず、左上へ広げる（下の選択肢に重ならない・右の端からはみ出さない）
             float w = bubble.rect.width * basePhoneBubbleScale.x, h = bubble.rect.height * basePhoneBubbleScale.y;
             bubble.anchoredPosition = basePhoneBubblePos + new Vector2(-w * (k - 1f) * (1f - bubble.pivot.x), h * (k - 1f) * bubble.pivot.y);
             phoneBubbleText.fontSize = basePhoneTextSize * b.phoneBubbleTextScale / k;
-            // 1行 phoneBubbleLineChars 文字で折り返す（全角1文字＝1em。少しだけ余裕をもたせ、1文字多いと入らない幅にする。2026-12-08、Litasan）
+            // 1行 phoneBubbleLineChars 文字で折り返す（全角1文字＝1em。少しだけ余裕をもたせ、1文字多いと入らない幅にする）
             if (b.phoneBubbleLineChars > 0)
             {
                 float width = phoneBubbleText.fontSize * (b.phoneBubbleLineChars + 0.2f) + phoneBubbleText.margin.x + phoneBubbleText.margin.z;
@@ -290,12 +295,21 @@ namespace Dojin
         /// <summary>机の上のアイテムは、持っているときだけ押せる。持っていないときは灰色。</summary>
         void RefreshItems()
         {
+            // 高級版を持っているかの合図（Animator の Premium。絵の切り替えは外部制作者さん。2026-12-08）。使ったあとも、その日の原稿の間は残す
+            if (s.inventory.drink != ItemId.None) SetPremium(boostButton, s.inventory.drink == ItemId.DrinkPremium);
+            if (s.inventory.ramen != ItemId.None) SetPremium(ramenButton, s.inventory.ramen == ItemId.RamenPremium);
             bool hasDrink = s.inventory.drink != ItemId.None;
             boostButton.interactable = hasDrink;
             boostImage.color = hasDrink ? Color.white : UsedColor;
             bool hasRamen = s.inventory.ramen != ItemId.None;
             if (ramenButton) ramenButton.interactable = hasRamen;
             if (ramenImage) ramenImage.color = hasRamen ? Color.white : UsedColor;
+        }
+
+        static void SetPremium(Button button, bool premium)
+        {
+            var item = button != null ? button.GetComponent<ItemButton>() : null;
+            if (item != null) item.Premium = premium;
         }
 
         public void ClickBoost()
