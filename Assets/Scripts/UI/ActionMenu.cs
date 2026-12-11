@@ -17,6 +17,8 @@ namespace Dojin
         [Tooltip("デバッグの画面を開くボタン（Editor と開発ビルドだけ出す）")]
         public Button debugButton;
         public DebugPanel debugPanel;
+        [Tooltip("行動を押してから結果へ進むまでの待ち（秒、実時間）。ボタンが縮む動きを見せる（2026-12-11、外部制作者さんの依頼）")]
+        public float chooseDelay = 0.15f;
 
         public event Action<ActionType> Chosen;
 
@@ -30,7 +32,7 @@ namespace Dojin
             foreach (var btn in buttons)
             {
                 var ab = btn;
-                ab.button.onClick.AddListener(() => Chosen?.Invoke(ab.action));
+                ab.button.onClick.AddListener(() => Choose(ab.action));
                 ab.menu = this;
             }
             if (shopButton) shopButton.onClick.AddListener(OpenShop);
@@ -41,6 +43,8 @@ namespace Dojin
         public void Show(GameState state, GameBalance balance)
         {
             s = state; b = balance;
+            choosing = false;
+            SetInputBlocked(false);
             gameObject.SetActive(true);
             if (shop) shop.gameObject.SetActive(false);
             if (debugPanel) debugPanel.Close();
@@ -60,6 +64,30 @@ namespace Dojin
             if (s.sick) headerText.text = "体調を崩してしまった…";
             else if (s.ProgressDone) headerText.text = "原稿は完成！ あとは入稿料を用意しよう";
             else headerText.text = "今日はなにをする？";
+        }
+
+        bool choosing;
+
+        /// <summary>押したボタンが縮むのを待ってから決める。待つ間はほかのボタンを受け付けない（見た目は変えない）。</summary>
+        void Choose(ActionType a)
+        {
+            if (choosing) return;
+            choosing = true;
+            SetInputBlocked(true);
+            StartCoroutine(ChooseLater(a));
+        }
+
+        System.Collections.IEnumerator ChooseLater(ActionType a)
+        {
+            if (chooseDelay > 0f) yield return new WaitForSecondsRealtime(chooseDelay);
+            Chosen?.Invoke(a);
+        }
+
+        void SetInputBlocked(bool blocked)
+        {
+            var g = GetComponent<CanvasGroup>();
+            if (g == null) g = gameObject.AddComponent<CanvasGroup>();
+            g.blocksRaycasts = !blocked;
         }
 
         public void OpenShop()

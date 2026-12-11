@@ -93,6 +93,22 @@ namespace Dojin
         [Tooltip("②-1 の BGM の最初の拍の位置（秒）")]
         public float drawBgmFirstBeat = 0f;
 
+        [Header("数字の演出（2026-12-08、Litasan）")]
+        [Tooltip("値の増減の数字のフォント（DelaSukoGothic）")]
+        public TMPro.TMP_FontAsset numberFont;
+        [Tooltip("②-1 のやる気・体力の増減の数字の大きさ")]
+        public float numberSize = 60f;
+        [Tooltip("ふだんの数字の見せ方（NumberPop.Style の番号。0＝1：数字だけ、1＝2A：ふきだし（フェード）、2＝2B：ふきだし（描き込み））。デバッグで切り替えられる")]
+        public int numberPattern = 0;
+        [Tooltip("ふきだし：増えたとき（ギザギザ）の塗りと線、減ったとき（雲）の塗りと線。仮の絵は tools/make_num_bubbles.py")]
+        public Sprite numberBubbleUpFill, numberBubbleUpLine, numberBubbleDownFill, numberBubbleDownLine;
+        [Tooltip("ふきだしの絵の大きさの倍率（仮の絵は 360x260。0.65 で数字が収まる大きさ）")]
+        public float numberBubbleScale = 0.65f;
+        [Tooltip("2C・2D：ふきだしのドロップシャドウのずらし量（px。右・上が＋）。キャラの黄色い影（右15・下5）が手本")]
+        public Vector2 numberShadowOffset = new Vector2(12f, -4f);
+        [Tooltip("ふきだしの形だけの絵（白）。ドロップシャドウに使う")]
+        public Sprite numberBubbleUpShape, numberBubbleDownShape;
+
         [Header("②-1 のふきだしの文字（試し。2026-12-08、Litasan。DrawScreen プレハブの値に掛ける）")]
         [Tooltip("キャラのふきだし（ふつう・焦り）の文字の倍率")]
         public float talkBubbleTextScale = 1.25f;
@@ -126,13 +142,13 @@ namespace Dojin
         [Header("アイテム（買い物・持ち帰り。2026-12-06、Litasan。値段と効果量は Five の仮）")]
         public List<ItemData> items = new List<ItemData>
         {
-            new ItemData { id = ItemId.Drink, name = "エナドリ", price = 400, motivation = 20, stamina = -1,
+            new ItemData { id = ItemId.Drink, name = "エナドリ", price = 400, motivation = 20, stamina = -1, catchCopy = "ツバサをまとえる",
                 hint = "原稿中に飲むと、やる気が大きく増える（体力は少し減る）。" },
-            new ItemData { id = ItemId.DrinkPremium, name = "高級エナドリ", price = 1200, motivation = 40,
+            new ItemData { id = ItemId.DrinkPremium, name = "高級エナドリ", price = 1200, motivation = 40, catchCopy = "無敵になれそう",
                 hint = "原稿中に飲むと、やる気がとても大きく増える。体力は減らない。" },
-            new ItemData { id = ItemId.Ramen, name = "カップ麺", price = 300, stamina = 1,
+            new ItemData { id = ItemId.Ramen, name = "カップ麺", price = 300, stamina = 1, catchCopy = "深夜の罪悪感",
                 hint = "原稿中に食べると、体力が少し回復する。" },
-            new ItemData { id = ItemId.RamenPremium, name = "高級カップ麺", price = 900, stamina = 3,
+            new ItemData { id = ItemId.RamenPremium, name = "高級カップ麺", price = 900, stamina = 3, catchCopy = "カロリーこそ\n正義、パワー",
                 hint = "原稿中に食べると、体力が大きく回復する。" },
             new ItemData { id = ItemId.PermMotivation, name = "推しのアクリルスタンド", price = 12000,
                 hint = "机に飾ると、原稿で使うやる気が 20% 減る（ずっと）。" },
@@ -223,6 +239,24 @@ namespace Dojin
         [Tooltip("原稿中に使ったときの体力の増減")]
         public int stamina;
         [TextArea] public string hint;
+        [Tooltip("ショップの説明の1行目（ひとこと。外部制作者さんのデザインの文。改行してよい）")]
+        [TextArea] public string catchCopy;
+
+        /// <summary>ショップの説明（ひとこと＋効果の行）。効果は motivation・stamina から作るので、数字を変えても合う。</summary>
+        public string ShopDescription()
+        {
+            var sb = new System.Text.StringBuilder(catchCopy ?? "");
+            Effect(sb, "やる気", motivation);
+            Effect(sb, "体力", stamina);
+            return sb.ToString();
+        }
+
+        static void Effect(System.Text.StringBuilder sb, string what, int v)
+        {
+            if (v == 0) return;
+            if (sb.Length > 0) sb.Append('\n');
+            sb.Append($"<color=#C00E53>{what}</color>が<color=#C00E53>{Mathf.Abs(v)}{(v > 0 ? "回復" : "減る")}</color>");
+        }
     }
 
     [Serializable]

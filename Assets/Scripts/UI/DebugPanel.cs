@@ -17,6 +17,8 @@ namespace Dojin
         public Button oshiDropToggle;
         [Tooltip("②-1 の動きのパターンを順に切り替える（試し）")]
         public Button beatToggle;
+        [Tooltip("②-1 の数字の見せ方を順に切り替える（試し）")]
+        public Button numberToggle;
         public TMP_InputField motivationInput;
         public TMP_InputField staminaInput;
         public TMP_InputField moneyInput;
@@ -42,6 +44,7 @@ namespace Dojin
             moneyInput.onEndEdit.AddListener(v => SetMoney(v));
             eventDropdown.onValueChanged.AddListener(i => DebugSettings.forcedEventIndex = i - 1);
             backButton.onClick.AddListener(Close);
+            if (numberToggle) numberToggle.onClick.AddListener(() => { DebugSettings.numberPattern = (NumberEffective(b) + 1) % NumberPop.StyleNames.Length; Refresh(); });
             if (beatToggle) beatToggle.onClick.AddListener(() => { DebugSettings.beatPattern = (BeatMotion.Effective(b) + 1) % BeatMotion.PatternNames.Length; Refresh(); });
             if (titleButton) titleButton.onClick.AddListener(BackToTitle);
         }
@@ -79,6 +82,12 @@ namespace Dojin
             SetLabel(noStaminaToggle, "体力が減らない", DebugSettings.noStaminaCost);
             SetLabel(forceEventToggle, "スマホの通知が必ず来る", DebugSettings.forceEvent);
             SetLabel(oshiDropToggle, "推し活（強）で必ずアイテム", DebugSettings.oshiDropAlways);
+            if (numberToggle)
+            {
+                int m = NumberEffective(b);
+                bool isDef = b != null && m == b.numberPattern;
+                numberToggle.GetComponentInChildren<TMP_Text>().text = $"数字：{(isDef ? NumberPop.StyleNames[m] : "<color=#D83A5A>" + NumberPop.StyleNames[m] + "</color>")}";
+            }
             if (beatToggle)
             {
                 int n = BeatMotion.Effective(b);
@@ -91,6 +100,9 @@ namespace Dojin
             moneyInput.SetTextWithoutNotify(s.money.ToString());
             if (hud) hud.Bind(s, true);
         }
+
+        static int NumberEffective(GameBalance b) =>
+            Mathf.Clamp(DebugSettings.numberPattern >= 0 ? DebugSettings.numberPattern : b != null ? b.numberPattern : 0, 0, NumberPop.StyleNames.Length - 1);
 
         static void SetLabel(Button b, string name, bool on) =>
             b.GetComponentInChildren<TMP_Text>().text = $"{name}：{(on ? "<color=#D83A5A>ON</color>" : "OFF")}";

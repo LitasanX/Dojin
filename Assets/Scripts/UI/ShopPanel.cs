@@ -76,7 +76,10 @@ namespace Dojin
                 r.nameText.text = item.name;
                 bool owned = s.inventory.Has(r.id);
                 r.priceText.text = owned ? "持っている" : $"{item.price:N0}円";
+                if (r.priceDesign) r.priceDesign.text = $"￥{item.price:N0}"; // 値段と効果は GameBalance に合わせる（2026-12-11、Litasan）
+                if (r.descText) r.descText.text = item.ShopDescription();
                 r.button.interactable = ActionLogic.WhyCannotBuy(r.id, s, b) == null;
+                r.SetOwned(owned); // 売切れの見た目（灰色＋判子）は Animator の Owned で出す
             }
         }
 

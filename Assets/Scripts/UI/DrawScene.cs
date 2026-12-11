@@ -92,6 +92,20 @@ namespace Dojin
             choicesAt = -1;
             gameObject.SetActive(true);
             ApplyBubbleTuning();
+            // やる気・体力の増減は、文言なしの数字で見せる（2026-12-08、Litasan）
+            hud.numberStyle = true;
+            hud.numberFont = balance.numberFont;
+            hud.numberSize = balance.numberSize;
+            NumberPop.ShadowOffset = balance.numberShadowOffset;
+            int np = DebugSettings.numberPattern >= 0 ? DebugSettings.numberPattern : balance.numberPattern;
+            hud.numberPopStyle = (NumberPop.Style)Mathf.Clamp(np, 0, NumberPop.StyleNames.Length - 1);
+            hud.numberBubbles = new NumberPop.Bubbles
+            {
+                upFill = balance.numberBubbleUpFill, upLine = balance.numberBubbleUpLine,
+                downFill = balance.numberBubbleDownFill, downLine = balance.numberBubbleDownLine,
+                upShape = balance.numberBubbleUpShape, downShape = balance.numberBubbleDownShape,
+                scale = balance.numberBubbleScale,
+            };
             var beat = GetComponent<BeatMotion>();
             if (beat == null) beat = gameObject.AddComponent<BeatMotion>();
             beat.Begin(balance, s);

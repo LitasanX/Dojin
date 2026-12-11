@@ -22,12 +22,15 @@ namespace Dojin
         public static bool oshiDropAlways;
         /// <summary>②-1 のキャラ以外の動きのパターン（BeatMotion.Pattern。0＝なし）。-1 なら GameBalance.drawMotionPattern（本採用の動き）。</summary>
         public static int beatPattern = -1;
+        /// <summary>②-1 の数字の見せ方（NumberPop.Style の番号）。-1 なら GameBalance.numberPattern。</summary>
+        public static int numberPattern = -1;
 
         public static void Reset()
         {
             noMotivationCost = noStaminaCost = forceEvent = oshiDropAlways = false;
             forcedEventIndex = -1;
             beatPattern = -1;
+            numberPattern = -1;
         }
     }
 }
